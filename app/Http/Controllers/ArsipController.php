@@ -13,6 +13,55 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class ArsipController extends Controller
 {
+    public function dashboard(Request $request)
+    {
+        $stats = [
+            'total'         => ArsipAkte::count(),
+            'tersedia'      => ArsipAkte::where('status', 'Tersedia')->count(),
+            'sudah_diambil' => ArsipAkte::where('status', 'Sudah Diambil')->count(),
+            'hari_ini'      => PengambilanAkte::whereDate('tanggal_pengambilan', Carbon::today())->count(),
+        ];
+
+        $recentHandover = PengambilanAkte::with('arsip', 'petugas')
+            ->latest('tanggal_pengambilan')
+            ->take(5)
+            ->get();
+
+        $hourlyStats = [
+            'pagi'  => PengambilanAkte::whereTime('tanggal_pengambilan', '>=', '08:00:00')->whereTime('tanggal_pengambilan', '<', '10:00:00')->count(),
+            'siang' => PengambilanAkte::whereTime('tanggal_pengambilan', '>=', '10:00:00')->whereTime('tanggal_pengambilan', '<', '12:00:00')->count(),
+            'sore'  => PengambilanAkte::whereTime('tanggal_pengambilan', '>=', '12:00:00')->whereTime('tanggal_pengambilan', '<=', '16:00:00')->count(),
+        ];
+
+        return view('dashboard', compact('stats', 'recentHandover', 'hourlyStats'));
+    }
+
+    public function detailBerkas($arsip = null)
+    {
+        $selectedArsip = null;
+        if ($arsip) {
+            $selectedArsip = is_numeric($arsip) ? ArsipAkte::with('pengambilan.petugas')->find($arsip) : $arsip;
+        }
+
+        if (!$selectedArsip) {
+            $selectedArsip = ArsipAkte::with('pengambilan.petugas')->latest()->first();
+        }
+
+        if (!$selectedArsip) {
+            return redirect()->route('arsip.index')->with('error', 'Belum ada data arsip yang terdaftar.');
+        }
+
+        $allArsip = ArsipAkte::select('id', 'nomor_akta_cerai', 'nomor_perkara', 'nama_suami', 'nama_istri', 'status')
+            ->latest()
+            ->take(50)
+            ->get();
+
+        return view('arsip.show', [
+            'arsip' => $selectedArsip,
+            'allArsip' => $allArsip,
+        ]);
+    }
+
     public function index(Request $request)
     {
         $query = ArsipAkte::with('pengambilan.petugas');

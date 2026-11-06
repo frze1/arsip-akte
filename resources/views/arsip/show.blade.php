@@ -18,6 +18,23 @@
             </div>
         </div>
 
+        @if(isset($allArsip) && $allArsip->isNotEmpty())
+            <!-- Quick Dossier Switcher Toolbar -->
+            <div class="p-3 bg-surface-container rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs border border-outline-variant/30">
+                <span class="font-bold text-on-surface flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-secondary text-[18px]">folder_open</span>
+                    Pilih Berkas Perkara untuk Ditampilkan:
+                </span>
+                <select onchange="window.location.href='/detail-berkas/' + this.value" class="bg-surface-container-lowest font-semibold text-on-surface py-2 px-3 rounded-lg border border-outline-variant text-xs focus:ring-2 focus:ring-secondary/40">
+                    @foreach ($allArsip as $item)
+                        <option value="{{ $item->id }}" {{ $arsip->id == $item->id ? 'selected' : '' }}>
+                            {{ $item->nomor_akta_cerai }} - {{ $item->nomor_perkara }} ({{ $item->nama_suami }} / {{ $item->nama_istri }}) - [{{ $item->status }}]
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+        @endif
+
         <!-- Header Banner / Case Identity Hero (Matching Stitch UI) -->
         <div class="relative overflow-hidden rounded-2xl bg-secondary text-on-secondary p-6 sm:p-8 shadow-md">
             <div class="absolute right-6 top-6 opacity-10 pointer-events-none hidden md:block">

@@ -51,13 +51,19 @@
                     </div>
                 </a>
 
-                <!-- Navigation Links -->
-                <nav class="hidden lg:flex items-center gap-1">
-                    <a href="{{ route('arsip.index') }}" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-colors {{ request()->routeIs('arsip.index') ? 'bg-primary-container text-on-surface shadow-xs' : 'text-on-secondary hover:bg-secondary-container/20' }}">
-                        Daftar &amp; Pencarian Arsip
+                <!-- 4 Navigation Links Sesuai stitch_arsip_akte_cerai_ui -->
+                <nav class="hidden xl:flex items-center gap-1.5" data-active-classes="bg-primary-container text-on-surface font-bold rounded-lg px-3.5 py-2 shadow-xs">
+                    <a href="{{ route('dashboard') }}" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-colors {{ request()->routeIs('dashboard') ? 'bg-primary-container text-on-surface shadow-xs' : 'text-on-secondary hover:bg-secondary-container/20' }}">
+                        Dashboard
                     </a>
-                    <a href="{{ route('arsip.create') }}" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors {{ request()->routeIs('arsip.create') ? 'bg-primary-container text-on-surface shadow-xs' : 'text-on-secondary hover:bg-secondary-container/20' }}">
-                        + Tambah Arsip Baru
+                    <a href="{{ route('arsip.index') }}" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-colors {{ request()->routeIs('arsip.index') ? 'bg-primary-container text-on-surface shadow-xs' : 'text-on-secondary hover:bg-secondary-container/20' }}">
+                        Pencarian &amp; Arsip
+                    </a>
+                    <a href="{{ route('arsip.detail-berkas') }}" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-colors {{ request()->routeIs('arsip.detail-berkas*') || request()->routeIs('arsip.show') ? 'bg-primary-container text-on-surface shadow-xs' : 'text-on-secondary hover:bg-secondary-container/20' }}">
+                        Detail Berkas
+                    </a>
+                    <a href="{{ route('pengambilan.verifikasi') }}" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-colors {{ request()->routeIs('pengambilan.verifikasi*') ? 'bg-primary-container text-on-surface shadow-xs' : 'text-on-secondary hover:bg-secondary-container/20' }}">
+                        Verifikasi Pengambilan
                     </a>
                 </nav>
             </div>
@@ -151,6 +157,26 @@
             <p>&copy; {{ date('Y') }} Pengadilan Agama Sumber. Seluruh Hak Cipta Dilindungi.</p>
         </div>
     </footer>
+
+    <!-- Mobile Bottom Navigation Bar (4 Menus) -->
+    <div class="xl:hidden bg-secondary border-t border-secondary-container/20 px-4 py-2 flex items-center justify-around text-[10px] font-bold text-on-secondary fixed bottom-0 left-0 right-0 z-40 no-print shadow-lg">
+        <a href="{{ route('dashboard') }}" class="flex flex-col items-center gap-0.5 {{ request()->routeIs('dashboard') ? 'text-secondary-fixed font-black' : 'opacity-80' }}">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span>Dashboard</span>
+        </a>
+        <a href="{{ route('arsip.index') }}" class="flex flex-col items-center gap-0.5 {{ request()->routeIs('arsip.index') ? 'text-secondary-fixed font-black' : 'opacity-80' }}">
+            <span class="material-symbols-outlined text-[20px]">search</span>
+            <span>Pencarian</span>
+        </a>
+        <a href="{{ route('arsip.detail-berkas') }}" class="flex flex-col items-center gap-0.5 {{ request()->routeIs('arsip.detail-berkas*') || request()->routeIs('arsip.show') ? 'text-secondary-fixed font-black' : 'opacity-80' }}">
+            <span class="material-symbols-outlined text-[20px]">description</span>
+            <span>Detail</span>
+        </a>
+        <a href="{{ route('pengambilan.verifikasi') }}" class="flex flex-col items-center gap-0.5 {{ request()->routeIs('pengambilan.verifikasi*') ? 'text-secondary-fixed font-black' : 'opacity-80' }}">
+            <span class="material-symbols-outlined text-[20px]">verified</span>
+            <span>Verifikasi</span>
+        </a>
+    </div>
 
     @stack('scripts')
 </body>

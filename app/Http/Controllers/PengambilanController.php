@@ -20,6 +20,28 @@ class PengambilanController extends Controller
     }
 
     /**
+     * Halaman Menu 4: Formulir Verifikasi & Serah Terima Fisik (Stitch UI)
+     */
+    public function verifikasiForm($arsip = null)
+    {
+        $selectedArsip = null;
+        if ($arsip) {
+            $selectedArsip = is_numeric($arsip) ? ArsipAkte::find($arsip) : $arsip;
+        }
+
+        $availableArsip = ArsipAkte::where('status', 'Tersedia')
+            ->orderBy('tahun_perkara', 'desc')
+            ->orderBy('nomor_akta_cerai', 'asc')
+            ->get();
+
+        if (!$selectedArsip && $availableArsip->isNotEmpty()) {
+            $selectedArsip = $availableArsip->first();
+        }
+
+        return view('pengambilan.verifikasi', compact('selectedArsip', 'availableArsip'));
+    }
+
+    /**
      * Store handover / verification record
      */
     public function store(Request $request, ArsipAkte $arsip)

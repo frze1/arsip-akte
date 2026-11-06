@@ -230,6 +230,42 @@ class ArsipAkteTest extends TestCase
         $response->assertSee('0555/AC/2024/PA.Sbr');
     }
 
+    public function test_menu_1_dashboard_renders()
+    {
+        $response = $this->actingAs($this->petugas)->get('/dashboard');
+        $response->assertStatus(200);
+        $response->assertSee('Statistik Serah Terima Harian');
+    }
+
+    public function test_menu_2_pencarian_arsip_renders()
+    {
+        $response = $this->actingAs($this->petugas)->get('/arsip');
+        $response->assertStatus(200);
+        $response->assertSee('Daftar &amp; Pencarian Arsip Akta Cerai', false);
+    }
+
+    public function test_menu_3_detail_berkas_renders()
+    {
+        $arsip = ArsipAkte::factory()->create([
+            'nomor_akta_cerai' => '0777/AC/2025/PA.Sbr',
+        ]);
+
+        $response = $this->actingAs($this->petugas)->get('/detail-berkas/' . $arsip->id);
+        $response->assertStatus(200);
+        $response->assertSee('Detail Informasi Arsip Berkas Fisik');
+    }
+
+    public function test_menu_4_verifikasi_pengambilan_renders()
+    {
+        $arsip = ArsipAkte::factory()->create([
+            'status' => 'Tersedia',
+        ]);
+
+        $response = $this->actingAs($this->petugas)->get('/verifikasi-pengambilan/' . $arsip->id);
+        $response->assertStatus(200);
+        $response->assertSee('Formulir Verifikasi &amp; Serah Terima', false);
+    }
+
     public function test_download_excel_template()
     {
         $response = $this->actingAs($this->petugas)->get('/arsip/template');
