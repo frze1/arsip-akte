@@ -3,7 +3,7 @@
 @section('title', 'Dashboard Statistik Arsip - Meja III PA Sumber')
 
 @section('content')
-<div class="flex flex-col w-full">
+<div x-data="dashboardApp()" class="flex flex-col w-full">
 
     <!-- Top Visual Accent & Hero Banner (Matching Stitch Dashboard) -->
     <div class="w-full px-4 sm:px-6 lg:px-8 pt-4 pb-8 bg-gradient-to-b from-surface-container to-surface">
@@ -50,7 +50,7 @@
                     <input type="text" name="q" placeholder="Ketik Nomor Perkara (cth: 1425/Pdt.G/2024/PA.Sbr) atau NIK / Nama Pemilik Akta..."
                         class="w-full pl-11 pr-4 py-3 rounded-xl bg-primary-container text-on-surface placeholder:text-on-surface-variant/60 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-secondary/50 shadow-inner">
                 </div>
-                <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-secondary hover:bg-secondary/90 text-on-secondary font-bold text-xs shadow-sm transition">
+                <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-secondary hover:bg-secondary/90 text-on-secondary font-bold text-xs shadow-sm transition cursor-pointer">
                     <span class="material-symbols-outlined text-[18px]">search</span>
                     <span>Telusuri Arsip</span>
                 </button>
@@ -304,11 +304,11 @@
                                         </span>
                                     </td>
                                     <td class="py-3.5 px-4 text-right">
-                                        <a href="{{ route('pengambilan.tanda-terima', $item->arsip_akte_id) }}" target="_blank"
-                                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary-container hover:bg-secondary text-on-surface hover:text-on-secondary transition font-bold text-xs shadow-xs">
-                                            <span class="material-symbols-outlined text-[15px]">receipt_long</span>
-                                            <span>Tanda Terima</span>
-                                        </a>
+                                        <button type="button" @click="showDetail('{{ addslashes($item->nama_pengambil) }}', '{{ addslashes($item->arsip?->nomor_perkara ?? '-') }}', '{{ addslashes($item->arsip?->nomor_akta_cerai ?? '-') }}', '{{ $item->tanggal_pengambilan->format('H:i') }} WIB, {{ $item->tanggal_pengambilan->translatedFormat('d M Y') }}', '{{ addslashes($item->petugas?->name ?? 'Petugas Loket') }}', '{{ addslashes($item->hubungan_pengambil) }}', '{{ route('pengambilan.tanda-terima', $item->arsip_akte_id) }}')"
+                                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary-container hover:bg-secondary text-on-surface hover:text-on-secondary transition font-bold text-xs shadow-xs cursor-pointer">
+                                            <span class="material-symbols-outlined text-[15px]">visibility</span>
+                                            <span>Rincian</span>
+                                        </button>
                                     </td>
                                 </tr>
                             @empty
@@ -326,5 +326,109 @@
 
     </div>
 
+    <!-- Modal Interaktif: Rincian Berita Acara Fisik (Matching Stitch Dashboard) -->
+    <div x-show="modalDetail" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse-surface/60 backdrop-blur-xs" role="dialog" aria-modal="true">
+        <div @click.away="modalDetail = false" class="w-full max-w-xl rounded-2xl bg-surface-container-lowest shadow-2xl overflow-hidden flex flex-col border border-outline-variant/40">
+            <!-- Modal Header -->
+            <div class="p-5 bg-secondary text-on-secondary flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-primary-container text-secondary flex items-center justify-center shadow-xs">
+                        <span class="material-symbols-outlined text-[22px]">assignment</span>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-on-secondary">Rincian Penyerahan Fisik</h3>
+                        <span class="text-[10px] text-secondary-fixed">Buku Register Meja III &bull; PA Sumber</span>
+                    </div>
+                </div>
+                <button @click="modalDetail = false" class="text-on-secondary hover:bg-white/10 p-1 rounded-lg cursor-pointer">
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 flex flex-col gap-4 text-xs text-on-surface">
+                <div class="p-3.5 rounded-xl bg-primary-container flex items-center justify-between border border-secondary/20">
+                    <div class="flex flex-col">
+                        <span class="text-[10px] font-semibold text-on-surface-variant uppercase tracking-wider">Nomor Seri Blanko Akta Fisik</span>
+                        <span class="text-base font-bold font-mono text-secondary" x-text="detail.seri"></span>
+                    </div>
+                    <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary text-on-secondary text-[10px] font-bold">
+                        <span class="material-symbols-outlined text-[14px]">check</span> Sah Diserahkan
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 text-left bg-surface-container p-3.5 rounded-xl">
+                    <div class="flex flex-col">
+                        <span class="text-[10px] text-on-surface-variant font-semibold">Nama Penerima / Pengambil</span>
+                        <span class="font-bold text-on-surface text-sm" x-text="detail.nama"></span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-[10px] text-on-surface-variant font-semibold">Nomor Perkara</span>
+                        <span class="font-bold text-secondary font-mono" x-text="detail.perkara"></span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-[10px] text-on-surface-variant font-semibold">Waktu Serah Terima</span>
+                        <span class="text-on-surface" x-text="detail.waktu"></span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-[10px] text-on-surface-variant font-semibold">Kapasitas Pengambil</span>
+                        <span class="text-on-surface font-semibold" x-text="detail.kapasitas"></span>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col gap-1.5 border border-outline-variant/30">
+                    <span class="text-[10px] font-bold text-on-surface uppercase tracking-wider">Verifikasi Dokumen Fisik Meja III:</span>
+                    <div class="flex items-center gap-2 text-on-surface-variant text-[11px]">
+                        <span class="material-symbols-outlined text-secondary text-[16px]">check_box</span>
+                        <span>KTP-el Asli telah dicocokkan dengan identitas para pihak</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-on-surface-variant text-[11px]">
+                        <span class="material-symbols-outlined text-secondary text-[16px]">check_box</span>
+                        <span>Tanda tangan basah telah dibubuhkan pada Buku Ekspedisi Akta</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-on-surface-variant text-[11px]">
+                        <span class="material-symbols-outlined text-secondary text-[16px]">check_box</span>
+                        <span>Petugas Loket: <strong class="text-on-surface" x-text="detail.petugas"></strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 bg-surface-container flex items-center justify-between border-t border-outline-variant/20">
+                <a :href="detail.tandaTerimaUrl" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 bg-secondary text-on-secondary rounded-xl text-xs font-bold shadow-xs">
+                    <span class="material-symbols-outlined text-[16px]">receipt_long</span>
+                    <span>Cetak Tanda Terima Resmi</span>
+                </a>
+                <button @click="modalDetail = false" class="px-4 py-2 bg-surface-container-high hover:bg-surface-container-highest text-on-surface rounded-xl text-xs font-bold cursor-pointer">
+                    Tutup Rincian
+                </button>
+            </div>
+        </div>
+    </div>
+
 </div>
 @endsection
+
+@push('scripts')
+<script>
+function dashboardApp() {
+    return {
+        modalDetail: false,
+        detail: {
+            nama: '',
+            perkara: '',
+            seri: '',
+            waktu: '',
+            petugas: '',
+            kapasitas: '',
+            tandaTerimaUrl: '#'
+        },
+
+        showDetail(nama, perkara, seri, waktu, petugas, kapasitas, tandaTerimaUrl) {
+            this.detail = { nama, perkara, seri, waktu, petugas, kapasitas, tandaTerimaUrl };
+            this.modalDetail = true;
+        }
+    };
+}
+</script>
+@endpush
