@@ -1,0 +1,37 @@
+<?php
+
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ArsipController;
+use App\Http\Controllers\PengambilanController;
+use Illuminate\Support\Facades\Route;
+
+// Guest Authentication Routes
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+});
+
+// Authenticated Routes (Petugas Loket Arsip)
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::get('/', function () {
+        return redirect()->route('arsip.index');
+    });
+
+    // Arsip CRUD & Import/Export
+    Route::get('/arsip', [ArsipController::class, 'index'])->name('arsip.index');
+    Route::get('/arsip/create', [ArsipController::class, 'create'])->name('arsip.create');
+    Route::post('/arsip', [ArsipController::class, 'store'])->name('arsip.store');
+    Route::get('/arsip/template', [ArsipController::class, 'downloadTemplate'])->name('arsip.template');
+    Route::post('/arsip/import', [ArsipController::class, 'import'])->name('arsip.import');
+    Route::get('/arsip/{arsip}', [ArsipController::class, 'show'])->name('arsip.show');
+    Route::get('/arsip/{arsip}/edit', [ArsipController::class, 'edit'])->name('arsip.edit');
+    Route::put('/arsip/{arsip}', [ArsipController::class, 'update'])->name('arsip.update');
+    Route::delete('/arsip/{arsip}', [ArsipController::class, 'destroy'])->name('arsip.destroy');
+    Route::get('/arsip/{arsip}/pdf', [ArsipController::class, 'previewPdf'])->name('arsip.preview-pdf');
+
+    // Pengambilan & Verifikasi Penyerahan
+    Route::post('/arsip/{arsip}/ambil', [PengambilanController::class, 'store'])->name('pengambilan.store');
+    Route::get('/arsip/{arsip}/tanda-terima', [PengambilanController::class, 'cetakTandaTerima'])->name('pengambilan.tanda-terima');
+});
