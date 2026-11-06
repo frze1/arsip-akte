@@ -1,59 +1,96 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Informasi Pelacakan & Verifikasi Pengambilan Akte Cerai (SIP-Akte)
+### Pengadilan Agama Sumber Kelas 1A
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi berbasis web responsif untuk pengelolaan, pelacakan lokasi fisik rak arsip, pratinjau digital, dan verifikasi penyerahan Akte Cerai kepada warga pencari keadilan di Pengadilan Agama Sumber.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Fitur Utama Sesuai Dokumen PRD
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1. **Omni-Search Instan (Pencarian Global Terindeks):**
+   - Pencarian instan berdasarkan Nama Suami/Istri, Nomor Perkara, Nomor Akte Cerai, NIK, atau Penunjuk Lokasi Rak.
+   - Database MySQL dioptimasi dengan indexing pada kolom-kolom vital untuk memastikan pencarian data puluhan ribu arsip selesai dalam hitungan milidetik.
+   - Filter cepat berdasarkan Tahun Perkara, Jenis Perkara (*Cerai Gugat* / *Cerai Talak*), dan Status (*Tersedia* / *Sudah Diambil*).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+2. **Penunjuk Lokasi Rak Fisik:**
+   - Menampilkan penunjuk lokasi fisik secara menonjol (**Nomor Rak**, **Tingkat Baris**, **Nomor Box / Odner**) sehingga petugas loket dapat langsung mengambil fisik dokumen secara akurat tanpa mencari manual.
 
-## Learning Laravel
+3. **Pratinjau PDF Dokumen (*Inline Viewer*):**
+   - Pratinjau digital dokumen akte cerai langsung di halaman web tanpa memicu unduhan otomatis ke perangkat petugas.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+4. **Verifikasi Penyerahan & Integrasi Kamera (*Webcam / Mobile*):**
+   - Validasi ketat NIK pengambil tepat 16 digit angka.
+   - Fitur jepretan kamera langsung (*Webcam*) di PC/Laptop dengan preview instan dan opsi foto ulang.
+   - Dukungan unggah foto/galeri dan kamera HP jika dibuka di tablet / smartphone.
+   - Unggah foto berkas identitas pendukung (KTP / Surat Kuasa).
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+5. **Kompresi Gambar Otomatis (&le; 2 MB):**
+   - Pemrosesan gambar di backend menggunakan `intervention/image` dengan penskalaan resolusi proporsional dan kompresi adaptif untuk menjamin ukuran setiap file foto yang diunggah selalu &le; 2 MB.
 
-## Laravel Sponsors
+6. **Impor Data Massal Excel/CSV (Migrasi Data Lama):**
+   - Impor ribuan baris data arsip dengan performa tinggi menggunakan `maatwebsite/excel` (chunk reading dan batch inserts 500 baris).
+   - Tombol unduh Template Excel resmi untuk kemudahan persiapan data.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+7. **Manajemen Arsip Mandiri (CRUD):**
+   - Tambah, ubah, hapus arsip secara mandiri satu per satu disertai unggah berkas PDF.
 
-### Premium Partners
+8. **Cetak Berita Acara & Tanda Terima Resmi:**
+   - Tanda terima resmi penyerahan Akte Cerai berformat A4 siap cetak dengan kop resmi PA Sumber, dokumentasi foto wajah pengambil terlampir, dan kolom tanda tangan petugas & penerima.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+---
 
-## Contributing
+## 🔐 Hak Akses & Kredensial Bawaan (Single Role)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Sistem menggunakan arsitektur peran tunggal (*Single Role*) untuk **Petugas Loket Arsip**:
 
-## Code of Conduct
+* **Email:** `petugas@pasumber.go.id`
+* **Kata Sandi:** `password`
+* **Nama:** Bambang Hidayat, S.H. (Petugas Loket Arsip)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## 🛠️ Tech Stack & Konfigurasi
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+* **Framework:** Laravel 12 (PHP 8.2+)
+* **Database:** MySQL 8.0 (`arsip_akte_sumber`)
+* **Frontend:** Tailwind CSS v4 + Alpine.js + Vite
+* **Library Eksternal:**
+  * `maatwebsite/excel` (Impor & Ekspor Excel/CSV)
+  * `intervention/image` (Kompresi & Optimasi Foto)
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 💻 Panduan Menjalankan Aplikasi
+
+1. **Jalankan Laragon / MySQL Service** (Port 3306).
+2. **Setup File Environment (.env):**
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=arsip_akte_sumber
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+3. **Migrasi & Seeder Database:**
+   ```bash
+   php artisan migrate --seed
+   ```
+4. **Hubungkan Storage Publik:**
+   ```bash
+   php artisan storage:link
+   ```
+5. **Kompilasi Aset Frontend:**
+   ```bash
+   npm run build
+   ```
+6. **Jalankan Server Lokal:**
+   ```bash
+   php artisan serve
+   ```
+   Buka di peramban: `http://localhost:8000`
+
+7. **Menjalankan Pengujian Otomatis (Automated Tests):**
+   ```bash
+   php artisan test
+   ```
