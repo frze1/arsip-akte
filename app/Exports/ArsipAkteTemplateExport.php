@@ -74,3 +74,4 @@ class ArsipAkteTemplateExport implements FromArray, WithHeadings, WithStyles
         ];
     }
 }
+

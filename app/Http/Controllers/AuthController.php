@@ -18,22 +18,38 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        $credentials = $request->validate([
-            'email'    => ['required', 'string'],
+        $request->validate([
+            'login'    => ['required', 'string'],
             'password' => ['required', 'string'],
         ]);
 
+        $loginInput = trim($request->input('login'));
+        $password = $request->input('password');
         $remember = $request->boolean('remember');
 
-        if (Auth::attempt($credentials, $remember)) {
+        // Check if input is email or username
+        $isEmail = filter_var($loginInput, FILTER_VALIDATE_EMAIL);
+
+        $attemptCredentials = $isEmail
+            ? ['email' => $loginInput, 'password' => $password]
+            : ['username' => $loginInput, 'password' => $password];
+
+        if (Auth::attempt($attemptCredentials, $remember)) {
+            $request->session()->regenerate();
+            return redirect()->intended(route('arsip.index'))
+                ->with('success', 'Selamat datang di Sistem Informasi Pelacakan Akte Cerai PA Sumber.');
+        }
+
+        // Fallback attempt: if they entered username as email or vice-versa
+        if (!$isEmail && Auth::attempt(['email' => $loginInput, 'password' => $password], $remember)) {
             $request->session()->regenerate();
             return redirect()->intended(route('arsip.index'))
                 ->with('success', 'Selamat datang di Sistem Informasi Pelacakan Akte Cerai PA Sumber.');
         }
 
         return back()->withErrors([
-            'email' => 'Email atau kata sandi yang Anda masukkan tidak sesuai.',
-        ])->onlyInput('email');
+            'login' => 'Username / Email atau kata sandi tidak sesuai.',
+        ])->onlyInput('login');
     }
 
     public function logout(Request $request)

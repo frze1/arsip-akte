@@ -50,3 +50,4 @@ class PengambilanAkte extends Model
         return $this->foto_berkas ? Storage::url($this->foto_berkas) : null;
     }
 }
+

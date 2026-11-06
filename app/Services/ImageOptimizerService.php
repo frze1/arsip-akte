@@ -75,3 +75,4 @@ class ImageOptimizerService
         return $path;
     }
 }
+

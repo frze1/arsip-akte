@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"primary":"#645d56","inverse-primary":"#cfc5bb","on-secondary-fixed":"#3c0701","on-secondary-fixed-variant":"#763223","on-secondary-container":"#793425","secondary-fixed-dim":"#ffb4a4","on-tertiary":"#ffffff","surface-container-highest":"#ede1d0","primary-fixed":"#ebe1d7","surface-tint":"#645d56","on-primary-fixed-variant":"#4c463f","surface-dim":"#e4d8c8","surface-bright":"#fff8f3","surface-container-lowest":"#ffffff","background":"#fff8f3","tertiary-container":"#ffebdf","on-secondary":"#ffffff","on-primary":"#ffffff","on-tertiary-container":"#7c685a","on-tertiary-fixed-variant":"#544337","outline-variant":"#cfc5bc","surface-variant":"#ede1d0","surface":"#fff8f3","on-surface":"#201b11","on-error":"#ffffff","tertiary":"#6d5b4e","tertiary-fixed":"#f7decd","on-primary-container":"#726b63","on-primary-fixed":"#201b15","primary-fixed-dim":"#cfc5bb","on-error-container":"#93000a","secondary-fixed":"#ffdad3","on-tertiary-fixed":"#26190f","surface-container-high":"#f3e6d6","error-container":"#ffdad6","on-background":"#201b11","inverse-on-surface":"#fcefde","surface-container":"#f9ecdc","secondary":"#934938","secondary-container":"#ffa08b","tertiary-fixed-dim":"#dac2b2","error":"#ba1a1a","inverse-surface":"#362f25","surface-container-low":"#fff2e1","outline":"#7d766e","on-surface-variant":"#4c463f","primary-container":"#f8ede3"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter-lg":"2rem","margin-md":"2rem","margin-lg":"3rem","space-xs":"0.25rem","margin":"1rem","gutter-md":"1.5rem","space-md":"1rem","space-sm":"0.5rem","gutter":"1rem","space-xl":"2.5rem","space-lg":"1.5rem"},"fontFamily":{"headline-lg":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"]},"fontSize":{"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"display-lg":["40px",{"lineHeight":"48px","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"display-lg-mobile":["30px",{"lineHeight":"38px","fontWeight":"700"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"700"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-secondary shadow-[0_1px_8px_rgba(0,0,0,0.08)]"><div class="h-16 w-full px-margin-lg flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-xl"><div class="flex items-center gap-space-sm"><div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-secondary text-[24px]">gavel</span></div><div class="flex flex-col"><span class="font-label-lg text-label-lg text-on-secondary font-bold tracking-wide">SIP-AKTA PA SUMBER</span><span class="font-label-sm text-label-sm text-secondary-fixed opacity-90">Pengadilan Agama Sumber Kelas IA</span></div></div><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-surface font-bold rounded-lg px-space-md py-space-sm shadow-sm"><a aria-current="page" class="transition-colors bg-primary-container text-on-surface font-bold rounded-lg px-space-md py-space-sm shadow-sm" data-path="dashboard" href="#">Dashboard</a><a class="text-on-secondary hover:bg-secondary-container/20 px-space-md py-space-sm rounded-lg transition-colors font-label-md text-label-md" data-path="pencarian-dan-arsip" href="#">Pencarian &amp; Arsip</a><a class="text-on-secondary hover:bg-secondary-container/20 px-space-md py-space-sm rounded-lg transition-colors font-label-md text-label-md" data-path="detail-berkas" href="#">Detail Berkas</a><a class="text-on-secondary hover:bg-secondary-container/20 px-space-md py-space-sm rounded-lg transition-colors font-label-md text-label-md" data-path="verifikasi-pengambilan" href="#">Verifikasi Pengambilan</a></nav></div><div class="flex items-center gap-space-md"><div class="hidden sm:flex flex-col text-right"><span class="font-label-md text-label-md text-on-secondary font-semibold">Sri Rahayu, S.H.</span><span class="font-label-sm text-label-sm text-secondary-fixed opacity-90">Meja III / Loket Pengambilan</span></div><button aria-label="Notifikasi" class="w-9 h-9 rounded-full bg-secondary-container/25 hover:bg-secondary-container/40 flex items-center justify-center text-on-secondary transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-4rem)]"><div class="flex flex-col w-full">
+<!-- Top Visual Accent & Hero Banner -->
+<div class="w-full px-margin-lg pt-space-lg pb-space-xl bg-gradient-to-b from-surface-container to-surface">
+<!-- Welcome Header Panel -->
+<div class="flex flex-col xl:flex-row xl:items-end justify-between gap-space-lg pb-space-lg">
+<div class="flex flex-col gap-space-xs max-w-3xl">
+<div class="flex flex-wrap items-center gap-space-sm mb-space-xs">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm tracking-wide shadow-sm">
+<span class="w-2 h-2 rounded-full bg-surface-bright animate-pulse"></span>
+            Loket Aktif Meja III
+          </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+            Kamis, 05 Maret 2025 • Jam Operasional 08.00 - 15.00 WIB
+          </span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight">
+          Selamat Datang, Petugas Loket
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+          Sistem Informasi Pelacakan &amp; Verifikasi Pengambilan Akta Cerai • Pengadilan Agama Sumber Kelas IA
+        </p>
+</div>
+<!-- Quick Action Buttons -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="inline-flex items-center gap-2 px-space-lg py-3 rounded-xl bg-primary-container hover:bg-secondary text-on-surface hover:text-on-secondary transition-all duration-200 shadow-md hover:shadow-lg font-label-lg text-label-lg group cursor-pointer" onclick="focusQuickSearch()" type="button">
+<span class="material-symbols-outlined text-[20px] text-secondary group-hover:text-on-secondary transition-colors">manage_search</span>
+<span>Pencarian Cepat Arsip</span>
+</button>
+<button class="inline-flex items-center gap-2 px-space-lg py-3 rounded-xl bg-secondary hover:bg-secondary-container hover:text-on-surface-variant text-on-secondary transition-all duration-200 shadow-md hover:shadow-lg font-label-lg text-label-lg cursor-pointer" onclick="openVerificationModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+<span>Mulai Verifikasi Baru</span>
+</button>
+</div>
+</div>
+<!-- Live Search & Filter Bar -->
+<div class="mt-space-md p-space-md rounded-2xl bg-surface-container-low shadow-sm" id="quickSearchPanel">
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-space-md">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full pl-11 pr-4 py-3 rounded-xl bg-primary-container text-on-surface placeholder:text-on-surface-variant/60 font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-secondary transition-all" id="searchInput" placeholder="Ketik Nomor Perkara (cth: 1204/Pdt.G/2024/PA.Sbr) atau NIK / Nama Pengambil..." type="text"/>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="inline-flex items-center gap-2 px-space-md py-3 rounded-xl bg-surface-container hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+<span>Filter Tanggal</span>
+</button>
+<button class="inline-flex items-center gap-2 px-space-md py-3 rounded-xl bg-surface-container hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+<span>Rak Arsip Loket</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Layout (Stats + Interactive Dashboard) -->
+<div class="w-full px-margin-lg py-space-xl flex flex-col gap-space-xl">
+<!-- 3 Summary Statistical Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+<!-- Card 1: Total Arsip Terdata -->
+<div class="p-space-lg rounded-2xl bg-surface-container-low shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
+<div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-secondary-fixed/30 pointer-events-none"></div>
+<div class="flex items-start justify-between gap-space-sm mb-space-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Register Buku Fisik</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Total Arsip Terdata</h3>
+</div>
+<div class="w-12 h-12 rounded-xl bg-secondary text-on-secondary flex items-center justify-center shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[26px]">folder_special</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg text-on-surface font-bold">4.820</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant">Berkas Fisik</span>
+</div>
+<p class="mt-space-xs font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-[16px]">verified</span>
+            Tercatat resmi dalam Buku Induk Akta Cerai PA Sumber
+          </p>
+</div>
+</div>
+<!-- Card 2: Arsip Belum Diambil (Tersedia) -->
+<div class="p-space-lg rounded-2xl bg-surface-container-low shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
+<div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-tertiary-container/40 pointer-events-none"></div>
+<div class="flex items-start justify-between gap-space-sm mb-space-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary">Penyimpanan Aktif Meja III</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Belum Diambil (Tersedia)</h3>
+</div>
+<div class="w-12 h-12 rounded-xl bg-primary-container text-secondary flex items-center justify-center shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[26px]">shelves</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg text-secondary font-bold">1.145</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant">Berkas Siap</span>
+</div>
+<div class="mt-space-xs flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-surface font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              Tersedia di Rak A-1 s/d D-4
+            </span>
+</div>
+</div>
+</div>
+<!-- Card 3: Arsip Sudah Diambil -->
+<div class="p-space-lg rounded-2xl bg-surface-container-low shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
+<div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-surface-variant/40 pointer-events-none"></div>
+<div class="flex items-start justify-between gap-space-sm mb-space-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Validasi Serah Terima</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Arsip Sudah Diambil</h3>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest text-on-surface flex items-center justify-center shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[26px]">how_to_reg</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg text-on-surface font-bold">3.675</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant">Telah Diserahkan</span>
+</div>
+<p class="mt-space-xs font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+            Berita acara fisik &amp; tanda tangan basah lengkap
+          </p>
+</div>
+</div>
+</div>
+<!-- Visual Infographic & Operational Status Mosaic -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+<!-- Operational Progress Indicator & Daily Quota -->
+<div class="lg:col-span-8 p-space-lg rounded-2xl bg-surface-container-low shadow-sm flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md pb-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Performa Pelayanan Hari Ini</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Statistik Serah Terima Harian Loket Meja III</h3>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary-container text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-secondary text-[18px]">event_note</span>
+<span>Target Harian: 40 Antrean</span>
+</div>
+</div>
+<!-- Custom Inline Vector Data Graph (No PDF, Pure SVG) -->
+<div class="my-space-md p-space-md rounded-xl bg-surface-container">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm mb-2">
+<span>Rincian Waktu Pengambilan (Pagi - Siang)</span>
+<span class="font-semibold text-secondary">28 Berkas Diserahkan Hari Ini</span>
+</div>
+<svg class="w-full h-24 overflow-visible" preserveaspectratio="none" viewbox="0 0 600 80">
+<line stroke="#cfc5bc" stroke-dasharray="4" stroke-width="1.5" x1="0" x2="600" y1="75" y2="75"></line>
+<line opacity="0.4" stroke="#cfc5bc" stroke-dasharray="4" stroke-width="1" x1="0" x2="600" y1="40" y2="40"></line>
+<!-- Spline Curve Representation -->
+<path d="M 0,70 Q 75,65 150,42 T 300,20 T 450,35 T 600,60" fill="none" stroke="#934938" stroke-linecap="round" stroke-width="3.5"></path>
+<!-- Nodes -->
+<circle cx="150" cy="42" fill="#f8ede3" r="5" stroke="#934938" stroke-width="3"></circle>
+<circle cx="300" cy="20" fill="#934938" r="6" stroke="#f8ede3" stroke-width="2"></circle>
+<circle cx="450" cy="35" fill="#f8ede3" r="5" stroke="#934938" stroke-width="3"></circle>
+<!-- Value Labels -->
+<text fill="#201b11" font-size="11" font-weight="600" text-anchor="middle" x="145" y="30">08.30 (6)</text>
+<text fill="#934938" font-size="11" font-weight="700" text-anchor="middle" x="295" y="10">10.30 Puncak (14)</text>
+<text fill="#201b11" font-size="11" font-weight="600" text-anchor="middle" x="455" y="24">13.00 (8)</text>
+</svg>
+<div class="grid grid-cols-4 pt-2 text-center text-on-surface-variant font-label-sm text-label-sm">
+<div>08.00 - 09.30</div>
+<div>09.30 - 11.30</div>
+<div>11.30 - 13.30</div>
+<div>13.30 - 15.00</div>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md pt-space-xs">
+<div class="p-3 rounded-lg bg-surface-container flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tingkat Ketepatan Identitas</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">100%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sesuai KTP-el asli</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Rata-rata Waktu Loket</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">3.4 Menit</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Per penyerahan fisik</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sisa Antrean Siap Ambil</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-bold mt-1">12 Orang</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Ruang tunggu Meja III</span>
+</div>
+</div>
+</div>
+<!-- Quick Guidance & Court Archival Visual Card -->
+<div class="lg:col-span-4 p-space-lg rounded-2xl bg-surface-container-low shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-space-sm mb-space-md">
+<div class="w-8 h-8 rounded-lg bg-secondary text-on-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<h4 class="font-label-lg text-label-lg text-on-surface">Protokol Penyerahan Akta Cerai</h4>
+</div>
+<div class="relative w-full h-36 rounded-xl overflow-hidden mb-space-md shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Official archive records and legal documents bound in archival ledgers inside Indonesian Islamic court clerk registry office, warm terracotta and parchment tones, sharp focused register book, soft morning sunlight through window" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSwi4cdCbGBgYa5EsLco7vLPy9WKUcoqkif5uNJPu0fdMtN2tKQov5GB0zI0NPQ7xWq41REvv-vuuHKGFVCyn3gr654GUBhAyzOn24chjbSW7sA6PSr7YKrqOSkGzx4wVYNwiS_kbiI9N7QHHQFj-Rot2djBTL4xFL9GGh4VO8fEKRzjatcaiky4850OW7J0Pl4Sq7WuSIQr4XDm7mBC2a-UIuSdfDUKnkuf4u5n0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent flex items-end p-3">
+<span class="font-label-sm text-label-sm text-surface-bright font-semibold">Pengadilan Agama Sumber • Wilayah Kab. Cirebon</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Wajib memperlihatkan KTP-el asli bersangkutan.</p>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Surat kuasa bermeterai asli jika diwakilkan keluarga lurus.</p>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tanda tangan buku ekspedisi fisik serah terima Meja III.</p>
+</div>
+</div>
+</div>
+<div class="mt-space-md p-3 rounded-xl bg-primary-container text-on-surface flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">menu_book</span>
+<span class="font-label-sm text-label-sm font-bold">Buku Register Meja III</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container px-2 py-0.5 rounded-full text-on-surface-variant">Buku Vol. VIII/2025</span>
+</div>
+</div>
+</div>
+<!-- Recent Activity Section: Riwayat Pengambilan Terbaru -->
+<div class="flex flex-col gap-space-md">
+<!-- Section Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-sm pb-space-xs">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-6 rounded-full bg-secondary"></span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Riwayat Pengambilan Terbaru</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+            Daftar penyerahan fisik akta cerai yang baru saja selesai diproses di loket Meja III PA Sumber
+          </p>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Menampilkan 5 Data Terkini</span>
+<button class="p-2 rounded-xl bg-surface-container hover:bg-surface-container-highest text-on-surface transition-colors cursor-pointer" onclick="refreshTableData()" title="Perbarui Data" type="button">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+</button>
+</div>
+</div>
+<!-- Modern Card Table Container (No borders, pure tonal layers) -->
+<div class="w-full rounded-2xl bg-surface-container-low shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+<th class="py-4 px-space-md text-center w-14">No</th>
+<th class="py-4 px-space-md min-w-[170px]">Waktu &amp; Tanggal</th>
+<th class="py-4 px-space-md min-w-[200px]">Nama Pengambil</th>
+<th class="py-4 px-space-md min-w-[220px]">Nomor Perkara</th>
+<th class="py-4 px-space-md min-w-[210px]">No. Seri Akta Fisik</th>
+<th class="py-4 px-space-md min-w-[170px]">Petugas Loket</th>
+<th class="py-4 px-space-md text-center min-w-[170px]">Status Serah Terima</th>
+<th class="py-4 px-space-md text-right min-w-[180px]">Aksi</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md divide-y-0" id="activityTableBody">
+<!-- Row 1 -->
+<tr class="hover:bg-primary-container/40 transition-colors">
+<td class="py-4 px-space-md text-center font-label-md text-label-md text-on-surface-variant">01</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">10:42 WIB</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">05 Mar 2025</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-md text-label-md shrink-0">
+                      AF
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">Ahmad Fauzi</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">NIK: 3209121804890003</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="inline-block px-2.5 py-1 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md font-semibold">
+                    0842/Pdt.G/2025/PA.Sbr
+                  </span>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+<span>AC-2025-0842-SB</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="font-body-md text-body-md text-on-surface">Sri Rahayu, S.H.</span>
+</td>
+<td class="py-4 px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-container text-on-surface font-label-sm text-label-sm font-semibold shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Selesai Diserahkan
+                  </span>
+</td>
+<td class="py-4 px-space-md text-right">
+<button class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary-container hover:bg-secondary text-on-surface hover:text-on-secondary transition-all font-label-md text-label-md font-bold shadow-xs cursor-pointer" onclick="showDetailModal('Ahmad Fauzi', '0842/Pdt.G/2025/PA.Sbr', 'AC-2025-0842-SB', '10:42 WIB, 05 Mar 2025', 'Sri Rahayu, S.H.', 'Penggugat Langsung')" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Rincian Penyerahan</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary-container/40 transition-colors bg-surface-container/20">
+<td class="py-4 px-space-md text-center font-label-md text-label-md text-on-surface-variant">02</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">10:15 WIB</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">05 Mar 2025</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-primary-container text-secondary flex items-center justify-center font-label-md text-label-md shrink-0">
+                      SA
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">Siti Aminah</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">NIK: 3209215509920001</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="inline-block px-2.5 py-1 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md font-semibold">
+                    0911/Pdt.G/2025/PA.Sbr
+                  </span>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+<span>AC-2025-0911-SB</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="font-body-md text-body-md text-on-surface">Sri Rahayu, S.H.</span>
+</td>
+<td class="py-4 px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-container text-on-surface font-label-sm text-label-sm font-semibold shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Selesai Diserahkan
+                  </span>
+</td>
+<td class="py-4 px-space-md text-right">
+<button class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary-container hover:bg-secondary text-on-surface hover:text-on-secondary transition-all font-label-md text-label-md font-bold shadow-xs cursor-pointer" onclick="showDetailModal('Siti Aminah', '0911/Pdt.G/2025/PA.Sbr', 'AC-2025-0911-SB', '10:15 WIB, 05 Mar 2025', 'Sri Rahayu, S.H.', 'Tergugat Langsung')" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Rincian Penyerahan</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary-container/40 transition-colors">
+<td class="py-4 px-space-md text-center font-label-md text-label-md text-on-surface-variant">03</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">09:50 WIB</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">05 Mar 2025</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-md text-label-md shrink-0">
+                      BS
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">Budi Santoso</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">NIK: 3209081203870004</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="inline-block px-2.5 py-1 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md font-semibold">
+                    0756/Pdt.G/2025/PA.Sbr
+                  </span>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+<span>AC-2025-0756-SB</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="font-body-md text-body-md text-on-surface">M. Faisal, A.Md.</span>
+</td>
+<td class="py-4 px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-container text-on-surface font-label-sm text-label-sm font-semibold shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Selesai Diserahkan
+                  </span>
+</td>
+<td class="py-4 px-space-md text-right">
+<button class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary-container hover:bg-secondary text-on-surface hover:text-on-secondary transition-all font-label-md text-label-md font-bold shadow-xs cursor-pointer" onclick="showDetailModal('Budi Santoso', '0756/Pdt.G/2025/PA.Sbr', 'AC-2025-0756-SB', '09:50 WIB, 05 Mar 2025', 'M. Faisal, A.Md.', 'Kuasa Insidentil (Ayah Kandung)')" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Rincian Penyerahan</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-primary-container/40 transition-colors bg-surface-container/20">
+<td class="py-4 px-space-md text-center font-label-md text-label-md text-on-surface-variant">04</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">09:12 WIB</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">05 Mar 2025</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-primary-container text-secondary flex items-center justify-center font-label-md text-label-md shrink-0">
+                      NS
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">Neni Suryaningsih</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">NIK: 3209156407950002</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="inline-block px-2.5 py-1 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md font-semibold">
+                    0688/Pdt.G/2025/PA.Sbr
+                  </span>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+<span>AC-2025-0688-SB</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="font-body-md text-body-md text-on-surface">Sri Rahayu, S.H.</span>
+</td>
+<td class="py-4 px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-container text-on-surface font-label-sm text-label-sm font-semibold shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Selesai Diserahkan
+                  </span>
+</td>
+<td class="py-4 px-space-md text-right">
+<button class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary-container hover:bg-secondary text-on-surface hover:text-on-secondary transition-all font-label-md text-label-md font-bold shadow-xs cursor-pointer" onclick="showDetailModal('Neni Suryaningsih', '0688/Pdt.G/2025/PA.Sbr', 'AC-2025-0688-SB', '09:12 WIB, 05 Mar 2025', 'Sri Rahayu, S.H.', 'Penggugat Langsung')" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Rincian Penyerahan</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-primary-container/40 transition-colors">
+<td class="py-4 px-space-md text-center font-label-md text-label-md text-on-surface-variant">05</td>
+<td class="py-4 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">08:35 WIB</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">05 Mar 2025</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-md text-label-md shrink-0">
+                      DS
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">Dedi Supriyadi</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">NIK: 3209040911850005</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="inline-block px-2.5 py-1 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md font-semibold">
+                    0520/Pdt.G/2025/PA.Sbr
+                  </span>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+<span>AC-2025-0520-SB</span>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="font-body-md text-body-md text-on-surface">M. Faisal, A.Md.</span>
+</td>
+<td class="py-4 px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-container text-on-surface font-label-sm text-label-sm font-semibold shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Selesai Diserahkan
+                  </span>
+</td>
+<td class="py-4 px-space-md text-right">
+<button class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary-container hover:bg-secondary text-on-surface hover:text-on-secondary transition-all font-label-md text-label-md font-bold shadow-xs cursor-pointer" onclick="showDetailModal('Dedi Supriyadi', '0520/Pdt.G/2025/PA.Sbr', 'AC-2025-0520-SB', '08:35 WIB, 05 Mar 2025', 'M. Faisal, A.Md.', 'Tergugat Langsung')" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Rincian Penyerahan</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Archival Register Notice -->
+<div class="p-space-md bg-surface-container flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">inventory</span>
+<span>Semua penyerahan tercatat otomatis dalam Buku Induk Akta Cerai Fisik PA Sumber (Tanpa Berkas Digital Eksternal).</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-primary-container text-on-surface transition-colors cursor-pointer" type="button">Halaman 1 dari 734</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal Interaktif: Rincian Berita Acara Fisik (Strictly NO PDF) -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center p-space-md bg-on-surface/50 backdrop-blur-xs" id="detailModal">
+<div class="w-full max-w-xl rounded-2xl bg-surface-bright shadow-2xl overflow-hidden flex flex-col transform transition-all">
+<!-- Modal Header -->
+<div class="p-space-lg bg-secondary text-on-secondary flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-primary-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">assignment</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm">Rincian Penyerahan Fisik</h3>
+<span class="font-label-sm text-label-sm text-secondary-fixed">Buku Register Meja III • PA Sumber</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-secondary-container/20 hover:bg-secondary-container/40 text-on-secondary flex items-center justify-center cursor-pointer" onclick="closeDetailModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-space-lg flex flex-col gap-space-md bg-surface">
+<div class="p-space-md rounded-xl bg-primary-container text-on-surface flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Nomor Seri Blanko Akta Fisik</span>
+<span class="font-headline-sm text-headline-sm font-bold text-secondary" id="modalNoSeri">AC-2025-0842-SB</span>
+</div>
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">check</span> Sah Diserahkan
+          </span>
+</div>
+<div class="grid grid-cols-2 gap-space-md text-left">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Nama Penerima / Pengambil</span>
+<span class="font-label-lg text-label-lg text-on-surface font-bold" id="modalNama">Ahmad Fauzi</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Nomor Perkara</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold" id="modalPerkara">0842/Pdt.G/2025/PA.Sbr</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Waktu Serah Terima</span>
+<span class="font-body-md text-body-md text-on-surface" id="modalWaktu">10:42 WIB, 05 Mar 2025</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Kapasitas Pengambil</span>
+<span class="font-body-md text-body-md text-on-surface" id="modalKapasitas">Penggugat Langsung</span>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm font-bold text-on-surface">Verifikasi Dokumen Fisik Meja III:</span>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_box</span>
+<span>KTP-el Asli telah dicocokkan dengan identitas para pihak</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_box</span>
+<span>Tanda tangan basah telah dibubuhkan pada Buku Ekspedisi Akta</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_box</span>
+<span>Petugas Loket: <strong class="text-on-surface" id="modalPetugas">Sri Rahayu, S.H.</strong></span>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="p-space-md bg-surface-container flex items-center justify-end gap-space-sm">
+<button class="px-space-lg py-2.5 rounded-xl bg-primary-container text-on-surface hover:bg-surface-container-highest transition-colors font-label-md text-label-md font-semibold cursor-pointer" onclick="closeDetailModal()" type="button">
+          Tutup Rincian
+        </button>
+</div>
+</div>
+</div>
+<!-- Interactive JavaScript for Filter & Modals (Self-contained, strictly no PDF) -->
+<script>
+    function focusQuickSearch() {
+      const input = document.getElementById('searchInput');
+      if (input) {
+        input.focus();
+        input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function openVerificationModal() {
+      alert('Memulai Verifikasi Pengambilan Baru. Silakan masukkan nomor perkara atau NIK pada bilah pencarian.');
+      focusQuickSearch();
+    }
+
+    function showDetailModal(nama, perkara, seri, waktu, petugas, kapasitas) {
+      document.getElementById('modalNama').textContent = nama;
+      document.getElementById('modalPerkara').textContent = perkara;
+      document.getElementById('modalNoSeri').textContent = seri;
+      document.getElementById('modalWaktu').textContent = waktu;
+      document.getElementById('modalPetugas').textContent = petugas;
+      document.getElementById('modalKapasitas').textContent = kapasitas;
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function refreshTableData() {
+      const body = document.getElementById('activityTableBody');
+      if (body) {
+        body.classList.add('opacity-40');
+        setTimeout(() => {
+          body.classList.remove('opacity-40');
+        }, 300);
+      }
+    }
+
+    // Live search filter on table
+    document.getElementById('searchInput')?.addEventListener('input', function(e) {
+      const query = e.target.value.toLowerCase();
+      const rows = document.querySelectorAll('#activityTableBody tr');
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(query) ? '' : 'none';
+      });
+    });
+  </script>
+</div></main><footer class="w-full bg-surface-container py-space-lg shadow-[0_-1px_6px_rgba(0,0,0,0.03)]"><div class="w-full px-margin-lg flex flex-col md:flex-row items-center justify-between gap-space-sm"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 Pengadilan Agama Sumber Kelas IA • Sistem Informasi Pelacakan &amp; Verifikasi Pengambilan Akta Cerai</p><div class="flex items-center gap-space-md text-on-surface-variant font-label-sm text-label-sm"><span class="flex items-center gap-1"><span class="inline-block w-2 h-2 rounded-full bg-secondary"></span> Layanan Aktif Meja III</span></div></div></footer></body></html>

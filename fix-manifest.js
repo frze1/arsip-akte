@@ -15,3 +15,4 @@ if (fs.existsSync(manifestPath)) {
     fs.writeFileSync(manifestPath, JSON.stringify(cleaned, null, 2));
     console.log('Vite manifest keys normalized successfully!');
 }
+

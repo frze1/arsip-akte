@@ -268,3 +268,4 @@ class ArsipController extends Controller
         return Excel::download(new ArsipAkteTemplateExport, 'template_arsip_akta_cerai.xlsx');
     }
 }
+

@@ -25,8 +25,9 @@ class ArsipAkteTest extends TestCase
 
         $this->petugas = User::factory()->create([
             'name'     => 'Petugas Loket Arsip',
+            'username' => 'petugas',
             'email'    => 'petugas@pasumber.go.id',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('petugas123'),
         ]);
     }
 
@@ -39,8 +40,8 @@ class ArsipAkteTest extends TestCase
     public function test_petugas_can_login_with_valid_credentials()
     {
         $response = $this->post('/login', [
-            'email'    => 'petugas@pasumber.go.id',
-            'password' => 'password',
+            'login'    => 'petugas',
+            'password' => 'petugas123',
         ]);
 
         $response->assertRedirect('/arsip');
@@ -50,12 +51,12 @@ class ArsipAkteTest extends TestCase
     public function test_login_fails_with_invalid_credentials()
     {
         $response = $this->from('/login')->post('/login', [
-            'email'    => 'petugas@pasumber.go.id',
+            'login'    => 'petugas',
             'password' => 'wrong-password',
         ]);
 
         $response->assertRedirect('/login');
-        $response->assertSessionHasErrors('email');
+        $response->assertSessionHasErrors('login');
         $this->assertGuest();
     }
 
@@ -74,7 +75,7 @@ class ArsipAkteTest extends TestCase
         $response = $this->actingAs($this->petugas)->get('/arsip');
 
         $response->assertStatus(200);
-        $response->assertSee('SIP-Akte');
+        $response->assertSee('SIP-AKTA');
         $response->assertSee('0101/AC/2024/PA.Sbr');
         $response->assertSee('Budi Prasetyo');
         $response->assertSee('Rak A-01');
@@ -214,6 +215,19 @@ class ArsipAkteTest extends TestCase
         ]);
 
         $response->assertSessionHas('error');
+    }
+
+    public function test_detail_arsip_page_renders_successfully()
+    {
+        $arsip = ArsipAkte::factory()->create([
+            'nomor_akta_cerai' => '0555/AC/2024/PA.Sbr',
+            'status'           => 'Tersedia',
+        ]);
+
+        $response = $this->actingAs($this->petugas)->get("/arsip/{$arsip->id}");
+
+        $response->assertStatus(200);
+        $response->assertSee('0555/AC/2024/PA.Sbr');
     }
 
     public function test_download_excel_template()

@@ -25,8 +25,10 @@ class ArsipImportTest extends TestCase
         Storage::fake('public');
 
         $this->petugas = User::factory()->create([
+            'name'     => 'Petugas Loket Arsip',
+            'username' => 'petugas',
             'email'    => 'petugas@pasumber.go.id',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('petugas123'),
         ]);
     }
 
@@ -69,3 +71,4 @@ class ArsipImportTest extends TestCase
         ]);
     }
 }
+

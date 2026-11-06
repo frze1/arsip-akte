@@ -24,7 +24,8 @@ class DatabaseSeeder extends Seeder
             ['email' => 'petugas@pasumber.go.id'],
             [
                 'name'     => 'Bambang Hidayat, S.H. (Petugas Loket)',
-                'password' => Hash::make('password'),
+                'username' => 'petugas',
+                'password' => Hash::make('petugas123'),
             ]
         );
 

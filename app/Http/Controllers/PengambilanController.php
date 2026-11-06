@@ -116,3 +116,4 @@ class PengambilanController extends Controller
         return view('pengambilan.tanda_terima', compact('arsip'));
     }
 }
+

@@ -34,3 +34,4 @@ class ArsipAkteFactory extends Factory
         ];
     }
 }
+
