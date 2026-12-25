@@ -1,0 +1,172 @@
+<mxfile host="app.diagrams.net" modified="2026-11-27T09:05:30.000Z" agent="Antigravity" version="24.0.0" type="device">
+  <diagram id="sip-akta-doc-flowmap" name="Document Flowchart SIP-AKTA">
+    <mxGraphModel dx="1400" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1250" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Outer Container & Main Title -->
+        <mxCell id="title-header" value="Sistem Informasi Pelacakan &amp; Verifikasi Pengambilan Akta Cerai (SIP-AKTA PA Sumber)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="1280" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 4 Swimlane Columns -->
+        <mxCell id="col-warga" value="Warga / Pemohon" style="swimlane;whiteSpace=wrap;html=1;startSize=35;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="290" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="col-petugas" value="Petugas Loket Meja III" style="swimlane;whiteSpace=wrap;html=1;startSize=35;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="330" y="80" width="350" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="col-sistem" value="Sistem SIP-AKTA" style="swimlane;whiteSpace=wrap;html=1;startSize=35;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="680" y="80" width="360" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="col-rak" value="Ruang Penyimpanan / Rak Fisik" style="swimlane;whiteSpace=wrap;html=1;startSize=35;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="80" width="280" height="1100" as="geometry" />
+        </mxCell>
+
+        <!-- Kolom 1: Warga / Pemohon -->
+        <mxCell id="w-start" value="Mulai" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FFFFFF;strokeColor=#000000;fontStyle=1;fontColor=#000000;" vertex="1" parent="col-warga">
+          <mxGeometry x="75" y="230" width="140" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="w-doc-ktp" value="KTP / Surat Kuasa" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="col-warga">
+          <mxGeometry x="70" y="310" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w-end" value="Selesai" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FFFFFF;strokeColor=#000000;fontStyle=1;fontColor=#000000;" vertex="1" parent="col-warga">
+          <mxGeometry x="75" y="990" width="140" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- Kolom 2: Petugas Loket Meja III -->
+        <mxCell id="p-login" value="Login Petugas" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="col-petugas">
+          <mxGeometry x="95" y="60" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p-cek" value="Cek Identitas &amp;&#xa;Cari di Rak" style="shape=trapezoid;perimeter=trapezoidPerimeter;whiteSpace=wrap;html=1;fixedSize=1;flipV=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="col-petugas">
+          <mxGeometry x="85" y="315" width="180" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="p-info-kosong" value="Informasikan Berkas&#xa;Sudah Diambil / Kosong" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="col-petugas">
+          <mxGeometry x="85" y="510" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p-input" value="Input Data &amp; Foto&#xa;Verifikasi" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="col-petugas">
+          <mxGeometry x="85" y="690" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p-cetak" value="Cetak Tanda Terima" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="col-petugas">
+          <mxGeometry x="85" y="880" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p-doc-ba" value="Berita Acara &amp;&#xa;Tanda Terima" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="col-petugas">
+          <mxGeometry x="90" y="980" width="170" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Kolom 3: Sistem SIP-AKTA -->
+        <mxCell id="s-login-valid" value="Login Valid?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="col-sistem">
+          <mxGeometry x="110" y="50" width="140" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="s-cari" value="Pencarian Arsip &amp;&#xa;Lokasi Rak Fisik" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="col-sistem">
+          <mxGeometry x="90" y="315" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="s-status-tersedia" value="Status Berkas&#xa;Tersedia?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="col-sistem">
+          <mxGeometry x="105" y="420" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s-simpan" value="Simpan Verifikasi &amp;&#xa;Ubah Status: Sudah Diambil" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="col-sistem">
+          <mxGeometry x="85" y="690" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="s-db" value="Database SIP-AKTA" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;direction=south;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="col-sistem">
+          <mxGeometry x="100" y="785" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Kolom 4: Ruang Penyimpanan / Rak Fisik -->
+        <mxCell id="r-ambil" value="Pengambilan Berkas&#xa;dari Rak Fisik" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="col-rak">
+          <mxGeometry x="55" y="540" width="170" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="r-doc-akta" value="Akta Cerai Fisik" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="col-rak">
+          <mxGeometry x="65" y="625" width="150" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors (Orthogonal Black Lines) -->
+        <mxCell id="c1" edge="1" parent="1" source="p-login" target="s-login-valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="Tidak" edge="1" parent="1" source="s-login-valid" target="p-login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="860" y="230" />
+              <mxPoint x="505" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c3" value="Ya" edge="1" parent="1" source="s-login-valid" target="p-cek" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;exitX=1;exitY=0.5;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="970" y="168" />
+              <mxPoint x="970" y="270" />
+              <mxPoint x="505" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="c4" edge="1" parent="1" source="w-start" target="w-doc-ktp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" edge="1" parent="1" source="w-doc-ktp" target="p-cek" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" edge="1" parent="1" source="p-cek" target="s-cari" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" edge="1" parent="1" source="s-cari" target="s-status-tersedia" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="Tidak" edge="1" parent="1" source="s-status-tersedia" target="p-info-kosong" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;exitX=0;exitY=0.5;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" edge="1" parent="1" source="p-info-kosong" target="w-end" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;exitX=0;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="615" />
+              <mxPoint x="370" y="615" />
+              <mxPoint x="80" y="615" />
+              <mxPoint x="80" y="1093" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c10" value="Ya" edge="1" parent="1" source="s-status-tersedia" target="r-ambil" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;exitX=1;exitY=0.5;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1180" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c11" edge="1" parent="1" source="r-ambil" target="r-doc-akta" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" edge="1" parent="1" source="r-doc-akta" target="p-input" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;exitX=0;exitY=0.5;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1060" y="735" />
+              <mxPoint x="1060" y="745" />
+              <mxPoint x="505" y="745" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c13" edge="1" parent="1" source="p-input" target="s-simpan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" edge="1" parent="1" source="s-simpan" target="s-db" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;startArrow=classic;endArrow=classic;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" edge="1" parent="1" source="s-simpan" target="p-cetak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;exitX=1;exitY=0.5;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1010" y="795" />
+              <mxPoint x="1010" y="985" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c16" edge="1" parent="1" source="p-cetak" target="p-doc-ba" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" edge="1" parent="1" source="p-doc-ba" target="w-end" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

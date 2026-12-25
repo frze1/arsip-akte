@@ -142,22 +142,14 @@
             <div class="grid grid-cols-2 gap-4">
                 <div class="text-center">
                     <div class="w-full h-36 border border-slate-300 rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center">
-                        @if ($arsip->pengambilan?->foto_wajah_url)
-                            <img src="{{ $arsip->pengambilan->foto_wajah_url }}" class="w-full h-full object-cover">
-                        @else
-                            <span class="text-[10px] text-slate-400">Foto Wajah Tidak Tersedia</span>
-                        @endif
+                        <img src="{{ asset('storage/' . ($arsip->pengambilan?->foto_wajah ?: 'pengambilan/wajah/sample_wajah.jpg')) }}" class="w-full h-full object-cover">
                     </div>
                     <span class="text-[10px] font-semibold text-slate-600 block mt-1">Dokumentasi Wajah Pengambil</span>
                 </div>
 
                 <div class="text-center">
                     <div class="w-full h-36 border border-slate-300 rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center">
-                        @if ($arsip->pengambilan?->foto_berkas_url)
-                            <img src="{{ $arsip->pengambilan->foto_berkas_url }}" class="w-full h-full object-cover">
-                        @else
-                            <span class="text-[10px] text-slate-400">Bukti Fisik KTP/Kuasa Asli Diperiksa Langsung</span>
-                        @endif
+                        <img src="{{ asset('storage/' . ($arsip->pengambilan?->foto_berkas ?: 'pengambilan/berkas/sample_ktp.jpg')) }}" class="w-full h-full object-cover">
                     </div>
                     <span class="text-[10px] font-semibold text-slate-600 block mt-1">Dokumentasi Berkas Identitas (KTP/Kuasa)</span>
                 </div>

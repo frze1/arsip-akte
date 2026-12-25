@@ -346,11 +346,11 @@
     <div x-show="modalPengambilan" x-cloak class="fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
         <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
             <!-- Backdrop -->
-            <div x-show="modalPengambilan" @click="closePengambilanModal()" class="fixed inset-0 bg-inverse-surface/60 backdrop-blur-xs transition-opacity"></div>
+            <div x-show="modalPengambilan" @click="closePengambilanModal()" class="fixed inset-0 z-40 bg-inverse-surface/60 backdrop-blur-xs transition-opacity"></div>
             <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
 
             <!-- Modal Panel -->
-            <div x-show="modalPengambilan" class="inline-block align-bottom bg-surface-container-lowest rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full border border-outline-variant/40">
+            <div x-show="modalPengambilan" class="relative z-50 inline-block align-bottom bg-surface-container-lowest rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full border border-outline-variant/40">
                 
                 <!-- Modal Official Header Bar (Matching Stitch UI) -->
                 <div class="bg-secondary px-6 py-4 text-on-secondary flex items-center justify-between">

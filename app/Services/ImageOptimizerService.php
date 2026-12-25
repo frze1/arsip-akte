@@ -10,17 +10,20 @@ use Intervention\Image\ImageManager;
 
 class ImageOptimizerService
 {
-    protected ImageManager $manager;
+    protected ?ImageManager $manager = null;
     protected int $maxBytes = 2097152; // 2MB in bytes
 
     public function __construct()
     {
-        $this->manager = new ImageManager(new Driver());
+        if (extension_loaded('gd')) {
+            $this->manager = new ImageManager(new Driver());
+        }
     }
 
     /**
      * Optimize and store an uploaded image file or base64 data string.
-     * Enforces maximum size <= 2MB.
+     * Enforces maximum size <= 2MB when GD extension is available.
+     * Falls back to direct storage when GD extension is not loaded.
      *
      * @param UploadedFile|string $input
      * @param string $folder
@@ -32,6 +35,11 @@ class ImageOptimizerService
         if ($input instanceof UploadedFile && strtolower($input->getClientOriginalExtension()) === 'pdf') {
             $filename = Str::uuid() . '.pdf';
             return $input->storeAs($folder, $filename, 'public');
+        }
+
+        // Fallback when GD extension is not available
+        if ($this->manager === null) {
+            return $this->storeDirectly($input, $folder);
         }
 
         // Handle base64 from webcam
@@ -71,6 +79,40 @@ class ImageOptimizerService
         $path = trim($folder, '/') . '/' . $filename;
 
         Storage::disk('public')->put($path, (string) $encoded);
+
+        return $path;
+    }
+
+    /**
+     * Store uploaded file or base64 image directly without GD processing.
+     *
+     * @param UploadedFile|string $input
+     * @param string $folder
+     * @return string Relative storage path
+     */
+    protected function storeDirectly($input, string $folder): string
+    {
+        if ($input instanceof UploadedFile) {
+            $extension = strtolower($input->getClientOriginalExtension() ?: 'jpg');
+            $filename = Str::uuid() . '.' . $extension;
+            return $input->storeAs(trim($folder, '/'), $filename, 'public');
+        }
+
+        $extension = 'jpg';
+        if (str_starts_with($input, 'data:image/')) {
+            if (preg_match('/^data:image\/([a-zA-Z0-9]+);base64,/', $input, $matches)) {
+                $extension = strtolower($matches[1]) === 'jpeg' ? 'jpg' : strtolower($matches[1]);
+            }
+            $parts = explode(',', $input, 2);
+            $binaryData = base64_decode($parts[1] ?? '');
+        } else {
+            $binaryData = base64_decode($input);
+        }
+
+        $filename = Str::uuid() . '.' . $extension;
+        $path = trim($folder, '/') . '/' . $filename;
+
+        Storage::disk('public')->put($path, $binaryData);
 
         return $path;
     }

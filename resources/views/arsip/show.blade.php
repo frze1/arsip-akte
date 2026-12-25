@@ -247,19 +247,11 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                         <div>
                             <span class="text-[11px] font-bold text-on-surface block mb-1.5">Foto Wajah Pengambil (Webcam):</span>
-                            @if ($arsip->pengambilan->foto_wajah_url)
-                                <img src="{{ $arsip->pengambilan->foto_wajah_url }}" class="w-full h-44 object-cover rounded-xl border border-outline-variant shadow-xs">
-                            @endif
+                            <img src="{{ asset('storage/' . ($arsip->pengambilan->foto_wajah ?: 'pengambilan/wajah/sample_wajah.jpg')) }}" class="w-full h-44 object-cover rounded-xl border border-outline-variant shadow-xs">
                         </div>
                         <div>
                             <span class="text-[11px] font-bold text-on-surface block mb-1.5">Foto Berkas / KTP Fisik:</span>
-                            @if ($arsip->pengambilan->foto_berkas_url)
-                                <img src="{{ $arsip->pengambilan->foto_berkas_url }}" class="w-full h-44 object-cover rounded-xl border border-outline-variant shadow-xs">
-                            @else
-                                <div class="w-full h-44 bg-surface-container rounded-xl border border-dashed border-outline-variant flex items-center justify-center text-xs text-on-surface-variant">
-                                    KTP-el fisik diperiksa langsung oleh petugas
-                                </div>
-                            @endif
+                            <img src="{{ asset('storage/' . ($arsip->pengambilan->foto_berkas ?: 'pengambilan/berkas/sample_ktp.jpg')) }}" class="w-full h-44 object-cover rounded-xl border border-outline-variant shadow-xs">
                         </div>
                     </div>
 
