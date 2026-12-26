@@ -102,7 +102,7 @@
                             </div>
                             <div>
                                 <label class="block text-[11px] font-semibold text-on-surface-variant mb-1">NIK Suami (16 Digit)</label>
-                                <input type="text" name="nik_suami" value="{{ old('nik_suami', $arsip->nik_suami) }}" maxlength="16"
+                                <input type="text" name="nik_suami" value="{{ old('nik_suami', $arsip->nik_suami) }}" maxlength="16" inputmode="numeric" pattern="[0-9]{16}" title="NIK harus berisi tepat 16 digit angka" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 16)"
                                     class="block w-full font-mono text-xs px-3 py-2 border border-outline-variant rounded-lg bg-surface-container-lowest">
                             </div>
                         </div>
@@ -117,7 +117,7 @@
                             </div>
                             <div>
                                 <label class="block text-[11px] font-semibold text-on-surface-variant mb-1">NIK Istri (16 Digit)</label>
-                                <input type="text" name="nik_istri" value="{{ old('nik_istri', $arsip->nik_istri) }}" maxlength="16"
+                                <input type="text" name="nik_istri" value="{{ old('nik_istri', $arsip->nik_istri) }}" maxlength="16" inputmode="numeric" pattern="[0-9]{16}" title="NIK harus berisi tepat 16 digit angka" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 16)"
                                     class="block w-full font-mono text-xs px-3 py-2 border border-outline-variant rounded-lg bg-surface-container-lowest">
                             </div>
                         </div>
