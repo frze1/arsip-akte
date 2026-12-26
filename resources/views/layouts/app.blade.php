@@ -37,10 +37,10 @@
 
     <!-- Top Navigation Header (Matching Stitch Design) -->
     <header class="fixed top-0 w-full z-50 bg-secondary shadow-[0_1px_8px_rgba(0,0,0,0.08)] no-print">
-        <div class="h-16 w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="relative h-16 w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
             
             <!-- Branding -->
-            <div class="flex items-center gap-6">
+            <div class="flex items-center">
                 <a href="{{ route('arsip.index') }}" class="flex items-center gap-3 group">
                     <div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-secondary shadow-sm group-hover:scale-105 transition-transform">
                         <span class="material-symbols-outlined text-[24px]">gavel</span>
@@ -50,23 +50,17 @@
                         <span class="text-[11px] text-secondary-fixed opacity-90 hidden sm:block">Pengadilan Agama Sumber Kelas IA</span>
                     </div>
                 </a>
-
-                <!-- 4 Navigation Links Sesuai stitch_arsip_akte_cerai_ui -->
-                <nav class="hidden xl:flex items-center gap-1.5" data-active-classes="bg-primary-container text-on-surface font-bold rounded-lg px-3.5 py-2 shadow-xs">
-                    <a href="{{ route('dashboard') }}" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-colors {{ request()->routeIs('dashboard') ? 'bg-primary-container text-on-surface shadow-xs' : 'text-on-secondary hover:bg-secondary-container/20' }}">
-                        Dashboard
-                    </a>
-                    <a href="{{ route('arsip.index') }}" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-colors {{ request()->routeIs('arsip.index') ? 'bg-primary-container text-on-surface shadow-xs' : 'text-on-secondary hover:bg-secondary-container/20' }}">
-                        Pencarian &amp; Arsip
-                    </a>
-                    <a href="{{ route('arsip.detail-berkas') }}" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-colors {{ request()->routeIs('arsip.detail-berkas*') || request()->routeIs('arsip.show') ? 'bg-primary-container text-on-surface shadow-xs' : 'text-on-secondary hover:bg-secondary-container/20' }}">
-                        Detail Berkas
-                    </a>
-                    <a href="{{ route('pengambilan.verifikasi') }}" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-colors {{ request()->routeIs('pengambilan.verifikasi*') ? 'bg-primary-container text-on-surface shadow-xs' : 'text-on-secondary hover:bg-secondary-container/20' }}">
-                        Verifikasi Pengambilan
-                    </a>
-                </nav>
             </div>
+
+            <!-- Navigation Links (Centered on Desktop) -->
+            <nav class="hidden xl:flex items-center gap-1.5 xl:absolute xl:left-1/2 xl:-translate-x-1/2" data-active-classes="bg-primary-container text-on-surface font-bold rounded-lg px-3.5 py-2 shadow-xs">
+                <a href="{{ route('dashboard') }}" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-colors {{ request()->routeIs('dashboard') ? 'bg-primary-container text-on-surface shadow-xs' : 'text-on-secondary hover:bg-secondary-container/20' }}">
+                    Dashboard
+                </a>
+                <a href="{{ route('arsip.index') }}" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-colors {{ request()->routeIs('arsip.index') ? 'bg-primary-container text-on-surface shadow-xs' : 'text-on-secondary hover:bg-secondary-container/20' }}">
+                    Data Arsip
+                </a>
+            </nav>
 
             <!-- Petugas Info & Actions -->
             <div class="flex items-center gap-3">
@@ -158,23 +152,15 @@
         </div>
     </footer>
 
-    <!-- Mobile Bottom Navigation Bar (4 Menus) -->
+    <!-- Mobile Bottom Navigation Bar (2 Menus) -->
     <div class="xl:hidden bg-secondary border-t border-secondary-container/20 px-4 py-2 flex items-center justify-around text-[10px] font-bold text-on-secondary fixed bottom-0 left-0 right-0 z-40 no-print shadow-lg">
         <a href="{{ route('dashboard') }}" class="flex flex-col items-center gap-0.5 {{ request()->routeIs('dashboard') ? 'text-secondary-fixed font-black' : 'opacity-80' }}">
             <span class="material-symbols-outlined text-[20px]">dashboard</span>
             <span>Dashboard</span>
         </a>
         <a href="{{ route('arsip.index') }}" class="flex flex-col items-center gap-0.5 {{ request()->routeIs('arsip.index') ? 'text-secondary-fixed font-black' : 'opacity-80' }}">
-            <span class="material-symbols-outlined text-[20px]">search</span>
-            <span>Pencarian</span>
-        </a>
-        <a href="{{ route('arsip.detail-berkas') }}" class="flex flex-col items-center gap-0.5 {{ request()->routeIs('arsip.detail-berkas*') || request()->routeIs('arsip.show') ? 'text-secondary-fixed font-black' : 'opacity-80' }}">
-            <span class="material-symbols-outlined text-[20px]">description</span>
-            <span>Detail</span>
-        </a>
-        <a href="{{ route('pengambilan.verifikasi') }}" class="flex flex-col items-center gap-0.5 {{ request()->routeIs('pengambilan.verifikasi*') ? 'text-secondary-fixed font-black' : 'opacity-80' }}">
-            <span class="material-symbols-outlined text-[20px]">verified</span>
-            <span>Verifikasi</span>
+            <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+            <span>Data Arsip</span>
         </a>
     </div>
 

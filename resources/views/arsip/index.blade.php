@@ -275,7 +275,7 @@
                                     <div class="flex items-center justify-end gap-1.5 flex-wrap">
                                         @if ($arsip->status === 'Tersedia')
                                             <!-- Button: Proses Pengambilan (Primary Action) -->
-                                            <button @click="openPengambilanModal({{ $arsip->id }}, '{{ addslashes($arsip->nomor_akta_cerai) }}', '{{ addslashes($arsip->nomor_perkara) }}', '{{ addslashes($arsip->nama_suami) }}', '{{ addslashes($arsip->nama_istri) }}', '{{ addslashes($arsip->lokasi_lengkap) }}')"
+                                            <button @click="openPengambilanModal({{ $arsip->id }}, '{{ addslashes($arsip->nomor_akta_cerai) }}', '{{ addslashes($arsip->nomor_perkara) }}', '{{ addslashes($arsip->nama_suami) }}', '{{ addslashes($arsip->nama_istri) }}', '{{ addslashes($arsip->lokasi_lengkap) }}', '{{ addslashes($arsip->nik_suami ?? '') }}', '{{ addslashes($arsip->nik_istri ?? '') }}')"
                                                 class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-secondary hover:bg-secondary/90 text-on-secondary font-bold rounded-lg text-xs shadow-xs transition cursor-pointer">
                                                 <span class="material-symbols-outlined text-[16px]">how_to_reg</span>
                                                 <span>Proses Ambil</span>
@@ -385,8 +385,14 @@
                 </div>
 
                 <!-- Form Body -->
-                <form :action="'/arsip/' + selectedArsip.id + '/ambil'" method="POST" enctype="multipart/form-data" class="p-6 space-y-5">
+                <form :action="'/arsip/' + selectedArsip.id + '/ambil'" method="POST" enctype="multipart/form-data" @submit="validatePengambilanForm($event)" class="p-6 space-y-5">
                     @csrf
+
+                    <!-- Inline Validation Alert (Modal tetap terbuka saat ada error) -->
+                    <div x-show="formError" x-cloak class="flex items-start gap-2.5 p-3.5 rounded-xl bg-error-container text-on-error-container border border-error/30 text-xs font-semibold">
+                        <span class="material-symbols-outlined text-[18px] shrink-0 text-error">error</span>
+                        <span x-text="formError"></span>
+                    </div>
 
                     <!-- 1. Kapasitas & Hak Penerima Dokumen -->
                     <div class="space-y-2">
@@ -394,7 +400,7 @@
                             <span class="w-2 h-2 rounded-full bg-secondary"></span>
                             1. Kapasitas Penerima Dokumen <span class="text-error">*</span>
                         </label>
-                        <select name="hubungan_pengambil" required class="block w-full px-3 py-2.5 text-xs font-semibold border border-outline-variant rounded-xl bg-surface-container focus:ring-2 focus:ring-secondary/40 text-on-surface">
+                        <select name="hubungan_pengambil" x-model="hubunganPengambil" @change="syncPengambilByHubungan()" required class="block w-full px-3 py-2.5 text-xs font-semibold border border-outline-variant rounded-xl bg-surface-container focus:ring-2 focus:ring-secondary/40 text-on-surface">
                             <option value="Pihak Berperkara Langsung (Prinsipal - Suami)">Pihak Berperkara Langsung (Prinsipal - Suami)</option>
                             <option value="Pihak Berperkara Langsung (Prinsipal - Istri)">Pihak Berperkara Langsung (Prinsipal - Istri)</option>
                             <option value="Kuasa Hukum / Advokat (Surat Kuasa Khusus)">Kuasa Hukum / Advokat (Surat Kuasa Khusus)</option>
@@ -414,8 +420,12 @@
                             <label class="block text-[11px] font-bold text-on-surface mb-1">
                                 Nama Lengkap Pengambil (Sesuai KTP-el) <span class="text-error">*</span>
                             </label>
-                            <input type="text" name="nama_pengambil" required placeholder="Contoh: Siti Aminah / Ahmad Fauzi"
-                                class="block w-full px-3 py-2.5 text-xs border border-outline-variant rounded-xl bg-primary-container text-on-surface font-semibold focus:ring-2 focus:ring-secondary/40">
+                            <input type="text" name="nama_pengambil" x-model="namaInput" :readonly="isPrinsipal" required placeholder="Contoh: Siti Aminah / Ahmad Fauzi"
+                                class="block w-full px-3 py-2.5 text-xs border border-outline-variant rounded-xl font-semibold focus:ring-2 focus:ring-secondary/40"
+                                :class="isPrinsipal ? 'bg-surface-container text-on-surface-variant cursor-not-allowed pointer-events-none select-none' : 'bg-primary-container text-on-surface'">
+                            <span x-show="isPrinsipal" class="text-[10px] text-secondary font-medium block mt-1">
+                                *Otomatis terisi &amp; dikunci sesuai data arsip pihak perkara.
+                            </span>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -424,9 +434,9 @@
                                 <label class="block text-[11px] font-bold text-on-surface mb-1">
                                     NIK Pengambil (16 Digit) <span class="text-error">*</span>
                                 </label>
-                                <input type="text" name="nik_pengambil" x-model="nikInput" @input="validateNik()" maxlength="16" required placeholder="3209xxxxxxxxxxxx"
-                                    class="block w-full font-mono px-3 py-2 text-xs border rounded-xl bg-primary-container text-on-surface font-bold focus:ring-2 focus:ring-secondary/40"
-                                    :class="nikInput.length === 16 ? 'border-secondary' : 'border-outline-variant'">
+                                <input type="text" name="nik_pengambil" x-model="nikInput" @input="validateNik()" :readonly="isNikLocked" maxlength="16" required placeholder="3209xxxxxxxxxxxx"
+                                    class="block w-full font-mono px-3 py-2 text-xs border rounded-xl font-bold focus:ring-2 focus:ring-secondary/40"
+                                    :class="[(nikInput.length === 16 ? 'border-secondary' : 'border-outline-variant'), isNikLocked ? 'bg-surface-container text-on-surface-variant cursor-not-allowed pointer-events-none select-none' : 'bg-primary-container text-on-surface']">
                                 <div class="flex items-center justify-between text-[10px] mt-1">
                                     <span :class="nikInput.length === 16 ? 'text-secondary font-bold' : 'text-on-surface-variant'">
                                         <span x-text="nikInput.length">0</span> / 16 Digit
@@ -508,7 +518,7 @@
 
                         <!-- File Upload Option -->
                         <div x-show="cameraTab === 'file'" class="space-y-1">
-                            <input type="file" name="foto_wajah_file" accept="image/*" capture="user"
+                            <input type="file" name="foto_wajah_file" x-ref="fotoWajahFile" accept="image/*" capture="user"
                                 class="block w-full text-xs text-on-surface-variant file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-primary-container file:text-on-surface hover:file:bg-secondary hover:file:text-on-secondary border border-outline-variant rounded-xl p-1 bg-surface-container-lowest">
                             <span class="text-[10px] text-on-surface-variant block">*Kompresi otomatis maksimal 2 MB di server.</span>
                         </div>
@@ -517,11 +527,11 @@
                     <!-- 4. Foto Berkas Pendukung (KTP / Surat Kuasa) -->
                     <div>
                         <label class="block text-xs font-bold text-on-surface mb-1">
-                            Foto Berkas Pendukung (KTP Pengambil / Surat Kuasa)
+                            Foto Berkas Pendukung (KTP Pengambil / Surat Kuasa) <span class="text-error">*</span>
                         </label>
-                        <input type="file" name="foto_berkas_file" accept="image/*,application/pdf"
+                        <input type="file" name="foto_berkas_file" x-ref="fotoBerkasFile" accept="image/*,application/pdf" required
                             class="block w-full text-xs text-on-surface-variant file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-surface-container file:text-on-surface hover:file:bg-surface-container-high border border-outline-variant rounded-xl p-1 bg-surface-container-lowest">
-                        <span class="text-[10px] text-on-surface-variant block mt-0.5">*Unggah foto/scan bukti fisik KTP-el atau Surat Kuasa asli.</span>
+                        <span class="text-[10px] text-on-surface-variant block mt-0.5">*Wajib unggah foto/scan bukti fisik KTP-el atau Surat Kuasa asli.</span>
                     </div>
 
                     <!-- 5. Catatan -->
@@ -657,10 +667,15 @@ function arsipApp() {
             nomor_perkara: '',
             suami: '',
             istri: '',
-            lokasi: ''
+            lokasi: '',
+            nik_suami: '',
+            nik_istri: ''
         },
 
+        hubunganPengambil: 'Pihak Berperkara Langsung (Prinsipal - Suami)',
+        namaInput: '',
         nikInput: '',
+        formError: '',
 
         cameraTab: 'webcam',
         webcamActive: false,
@@ -680,17 +695,77 @@ function arsipApp() {
             this.modalPdf = true;
         },
 
-        openPengambilanModal(id, nomor_akta, nomor_perkara, suami, istri, lokasi) {
-            this.selectedArsip = { id, nomor_akta, nomor_perkara, suami, istri, lokasi };
-            this.nikInput = '';
+        get isPrinsipal() {
+            return this.hubunganPengambil === 'Pihak Berperkara Langsung (Prinsipal - Suami)'
+                || this.hubunganPengambil === 'Pihak Berperkara Langsung (Prinsipal - Istri)';
+        },
+
+        get isNikLocked() {
+            if (this.hubunganPengambil === 'Pihak Berperkara Langsung (Prinsipal - Suami)') {
+                return Boolean(this.selectedArsip.nik_suami);
+            }
+            if (this.hubunganPengambil === 'Pihak Berperkara Langsung (Prinsipal - Istri)') {
+                return Boolean(this.selectedArsip.nik_istri);
+            }
+            return false;
+        },
+
+        syncPengambilByHubungan() {
+            if (this.hubunganPengambil === 'Pihak Berperkara Langsung (Prinsipal - Suami)') {
+                this.namaInput = this.selectedArsip.suami || '';
+                this.nikInput = (this.selectedArsip.nik_suami || '').replace(/[^0-9]/g, '').slice(0, 16);
+            } else if (this.hubunganPengambil === 'Pihak Berperkara Langsung (Prinsipal - Istri)') {
+                this.namaInput = this.selectedArsip.istri || '';
+                this.nikInput = (this.selectedArsip.nik_istri || '').replace(/[^0-9]/g, '').slice(0, 16);
+            } else {
+                this.namaInput = '';
+                this.nikInput = '';
+            }
+        },
+
+        openPengambilanModal(id, nomor_akta, nomor_perkara, suami, istri, lokasi, nik_suami = '', nik_istri = '') {
+            this.selectedArsip = { id, nomor_akta, nomor_perkara, suami, istri, lokasi, nik_suami, nik_istri };
+            this.hubunganPengambil = 'Pihak Berperkara Langsung (Prinsipal - Suami)';
+            this.syncPengambilByHubungan();
+            this.formError = '';
             this.webcamCaptured = false;
             this.webcamSnapshotData = '';
             this.cameraTab = 'webcam';
+            if (this.$refs.fotoWajahFile) this.$refs.fotoWajahFile.value = '';
+            if (this.$refs.fotoBerkasFile) this.$refs.fotoBerkasFile.value = '';
             this.modalPengambilan = true;
 
             this.$nextTick(() => {
                 this.startWebcam();
             });
+        },
+
+        validatePengambilanForm(event) {
+            this.formError = '';
+
+            if (this.nikInput.length !== 16) {
+                event.preventDefault();
+                this.formError = 'NIK Pengambil wajib diisi tepat 16 digit angka.';
+                alert(this.formError);
+                return;
+            }
+
+            const hasWajahFile = this.$refs.fotoWajahFile && this.$refs.fotoWajahFile.files && this.$refs.fotoWajahFile.files.length > 0;
+            const hasWajahWebcam = Boolean(this.webcamSnapshotData);
+            if (!hasWajahFile && !hasWajahWebcam) {
+                event.preventDefault();
+                this.formError = 'Foto Wajah Penerima Dokumen wajib diambil melalui webcam atau diunggah dari berkas.';
+                alert(this.formError);
+                return;
+            }
+
+            const hasBerkasFile = this.$refs.fotoBerkasFile && this.$refs.fotoBerkasFile.files && this.$refs.fotoBerkasFile.files.length > 0;
+            if (!hasBerkasFile) {
+                event.preventDefault();
+                this.formError = 'Foto Berkas Pendukung (KTP Pengambil / Surat Kuasa) wajib diunggah.';
+                alert(this.formError);
+                return;
+            }
         },
 
         closePengambilanModal() {

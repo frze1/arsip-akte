@@ -78,6 +78,16 @@ class PengambilanController extends Controller
                 ->withErrors(['foto_wajah' => 'Foto Wajah Pengambil wajib diambil melalui webcam atau diunggah dari berkas/kamera.']);
         }
 
+        // Validate that supporting document (KTP / Surat Kuasa) is provided
+        $hasBerkasFile = $request->hasFile('foto_berkas_file');
+        $hasBerkasWebcam = !empty($request->foto_berkas_webcam);
+
+        if (!$hasBerkasFile && !$hasBerkasWebcam) {
+            return redirect()->back()
+                ->withInput()
+                ->withErrors(['foto_berkas' => 'Foto Berkas Pendukung (KTP / Surat Kuasa) wajib diunggah.']);
+        }
+
         try {
             DB::beginTransaction();
 
@@ -85,13 +95,9 @@ class PengambilanController extends Controller
             $wajahInput = $hasWajahFile ? $request->file('foto_wajah_file') : $request->foto_wajah_webcam;
             $fotoWajahPath = $this->imageOptimizer->optimizeAndStore($wajahInput, 'pengambilan/wajah');
 
-            // 2. Process Foto Berkas (if provided)
-            $fotoBerkasPath = null;
-            if ($request->hasFile('foto_berkas_file')) {
-                $fotoBerkasPath = $this->imageOptimizer->optimizeAndStore($request->file('foto_berkas_file'), 'pengambilan/berkas');
-            } elseif (!empty($request->foto_berkas_webcam)) {
-                $fotoBerkasPath = $this->imageOptimizer->optimizeAndStore($request->foto_berkas_webcam, 'pengambilan/berkas');
-            }
+            // 2. Process Foto Berkas (optimized and compressed <= 2MB)
+            $berkasInput = $hasBerkasFile ? $request->file('foto_berkas_file') : $request->foto_berkas_webcam;
+            $fotoBerkasPath = $this->imageOptimizer->optimizeAndStore($berkasInput, 'pengambilan/berkas');
 
             // 3. Create Pengambilan Record
             $pengambilan = PengambilanAkte::create([

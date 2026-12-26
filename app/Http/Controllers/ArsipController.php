@@ -136,9 +136,9 @@ class ArsipController extends Controller
             'nomor_akta_cerai'    => 'required|string|max:100',
             'jenis_perkara'       => 'required|string|in:Cerai Gugat,Cerai Talak',
             'nama_suami'          => 'required|string|max:150',
-            'nik_suami'           => 'nullable|string|max:20',
+            'nik_suami'           => ['nullable', 'string', 'size:16', 'regex:/^[0-9]{16}$/'],
             'nama_istri'          => 'required|string|max:150',
-            'nik_istri'           => 'nullable|string|max:20',
+            'nik_istri'           => ['nullable', 'string', 'size:16', 'regex:/^[0-9]{16}$/'],
             'tanggal_putusan'     => 'nullable|date',
             'tanggal_akta_cerai'  => 'nullable|date',
             'tahun_perkara'       => 'required|integer|min:1970|max:2100',
@@ -147,6 +147,11 @@ class ArsipController extends Controller
             'lokasi_box'          => 'nullable|string|max:50',
             'catatan_fisik'       => 'nullable|string',
             'file_akta_pdf'       => 'nullable|file|mimes:pdf|max:10240', // max 10MB PDF
+        ], [
+            'nik_suami.size'  => 'NIK Suami harus tepat 16 digit angka.',
+            'nik_suami.regex' => 'NIK Suami hanya boleh berisi angka.',
+            'nik_istri.size'  => 'NIK Istri harus tepat 16 digit angka.',
+            'nik_istri.regex' => 'NIK Istri hanya boleh berisi angka.',
         ]);
 
         if ($request->hasFile('file_akta_pdf')) {
@@ -218,9 +223,9 @@ class ArsipController extends Controller
             'nomor_akta_cerai'    => 'required|string|max:100',
             'jenis_perkara'       => 'required|string|in:Cerai Gugat,Cerai Talak',
             'nama_suami'          => 'required|string|max:150',
-            'nik_suami'           => 'nullable|string|max:20',
+            'nik_suami'           => ['nullable', 'string', 'size:16', 'regex:/^[0-9]{16}$/'],
             'nama_istri'          => 'required|string|max:150',
-            'nik_istri'           => 'nullable|string|max:20',
+            'nik_istri'           => ['nullable', 'string', 'size:16', 'regex:/^[0-9]{16}$/'],
             'tanggal_putusan'     => 'nullable|date',
             'tanggal_akta_cerai'  => 'nullable|date',
             'tahun_perkara'       => 'required|integer|min:1970|max:2100',
@@ -229,6 +234,11 @@ class ArsipController extends Controller
             'lokasi_box'          => 'nullable|string|max:50',
             'catatan_fisik'       => 'nullable|string',
             'file_akta_pdf'       => 'nullable|file|mimes:pdf|max:10240',
+        ], [
+            'nik_suami.size'  => 'NIK Suami harus tepat 16 digit angka.',
+            'nik_suami.regex' => 'NIK Suami hanya boleh berisi angka.',
+            'nik_istri.size'  => 'NIK Istri harus tepat 16 digit angka.',
+            'nik_istri.regex' => 'NIK Istri hanya boleh berisi angka.',
         ]);
 
         if ($request->hasFile('file_akta_pdf')) {
