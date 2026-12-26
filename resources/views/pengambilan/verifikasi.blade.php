@@ -3,7 +3,7 @@
 @section('title', 'Verifikasi & Serah Terima Akta Cerai Fisik - Meja III PA Sumber')
 
 @section('content')
-<div x-data="verifikasiPage()" class="w-full px-4 sm:px-6 lg:px-8 py-6 max-w-7xl mx-auto flex flex-col gap-6">
+<div x-data="verifikasiPage()" x-init="syncPengambilByHubungan()" class="w-full px-4 sm:px-6 lg:px-8 py-6 max-w-7xl mx-auto flex flex-col gap-6">
 
     <!-- Top Context & Workflow Header (Matching Stitch UI) -->
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -109,7 +109,7 @@
                         <!-- Option A: Prinsipal -->
                         <label class="relative flex items-start gap-3 p-4 rounded-xl cursor-pointer transition-all border shadow-xs"
                             :class="kapasitas === 'prinsipal' ? 'bg-primary-container border-secondary' : 'bg-surface-container border-transparent'">
-                            <input type="radio" name="kapasitas_radio" value="prinsipal" x-model="kapasitas" class="mt-1 w-4 h-4 accent-secondary cursor-pointer">
+                            <input type="radio" name="kapasitas_radio" value="prinsipal" x-model="kapasitas" @change="hubunganPengambil = 'Pihak Berperkara Langsung (Prinsipal - Istri)'; syncPengambilByHubungan()" class="mt-1 w-4 h-4 accent-secondary cursor-pointer">
                             <div class="flex flex-col">
                                 <span class="text-xs font-bold text-on-surface">Pihak Berperkara Langsung (Prinsipal)</span>
                                 <span class="text-[11px] text-on-surface-variant mt-0.5">
@@ -124,7 +124,7 @@
                         <!-- Option B: Kuasa / Keluarga -->
                         <label class="relative flex items-start gap-3 p-4 rounded-xl cursor-pointer transition-all border shadow-xs"
                             :class="kapasitas === 'kuasa' ? 'bg-primary-container border-secondary' : 'bg-surface-container border-transparent'">
-                            <input type="radio" name="kapasitas_radio" value="kuasa" x-model="kapasitas" class="mt-1 w-4 h-4 accent-secondary cursor-pointer">
+                            <input type="radio" name="kapasitas_radio" value="kuasa" x-model="kapasitas" @change="hubunganPengambil = 'Kuasa Hukum / Advokat (Surat Kuasa Khusus)'; syncPengambilByHubungan()" class="mt-1 w-4 h-4 accent-secondary cursor-pointer">
                             <div class="flex flex-col">
                                 <span class="text-xs font-bold text-on-surface">Kuasa Hukum / Keluarga (Surat Kuasa Khusus)</span>
                                 <span class="text-[11px] text-on-surface-variant mt-0.5">
@@ -140,7 +140,7 @@
                     <!-- Hidden text input for relationship based on selection -->
                     <div class="mt-2">
                         <label class="block text-[11px] font-bold text-on-surface mb-1">Rincian Hubungan / Kapasitas:</label>
-                        <select name="hubungan_pengambil" required class="block w-full px-3 py-2 text-xs border border-outline-variant rounded-xl bg-surface-container text-on-surface font-semibold focus:ring-2 focus:ring-secondary/40">
+                        <select name="hubungan_pengambil" x-model="hubunganPengambil" @change="syncPengambilByHubungan()" required class="block w-full px-3 py-2 text-xs border border-outline-variant rounded-xl bg-surface-container text-on-surface font-semibold focus:ring-2 focus:ring-secondary/40">
                             <template x-if="kapasitas === 'prinsipal'">
                                 <optgroup label="Pihak Berperkara">
                                     <option value="Pihak Berperkara Langsung (Prinsipal - Suami)">Pihak Berperkara Langsung (Prinsipal - Suami)</option>
@@ -171,8 +171,12 @@
                         <label class="block text-xs font-bold text-on-surface mb-1">
                             Nama Lengkap Pengambil (Sesuai KTP-el) <span class="text-error">*</span>
                         </label>
-                        <input type="text" name="nama_pengambil" required placeholder="Ketik nama lengkap sesuai identitas fisik..."
-                            class="block w-full px-4 py-2.5 text-xs font-bold border border-outline-variant rounded-xl bg-primary-container text-on-surface focus:ring-2 focus:ring-secondary/40">
+                        <input type="text" name="nama_pengambil" x-model="namaInput" :readonly="isPrinsipal" required placeholder="Ketik nama lengkap sesuai identitas fisik..."
+                            class="block w-full px-4 py-2.5 text-xs font-bold border border-outline-variant rounded-xl focus:ring-2 focus:ring-secondary/40"
+                            :class="isPrinsipal ? 'bg-surface-container text-on-surface-variant cursor-not-allowed pointer-events-none select-none' : 'bg-primary-container text-on-surface'">
+                        <span x-show="isPrinsipal" class="text-[10px] text-secondary font-medium block mt-1">
+                            *Otomatis terisi &amp; dikunci sesuai data arsip pihak perkara.
+                        </span>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -181,9 +185,9 @@
                             <label class="block text-xs font-bold text-on-surface mb-1">
                                 NIK Penerima (Tepat 16 Digit) <span class="text-error">*</span>
                             </label>
-                            <input type="text" name="nik_pengambil" x-model="nikInput" @input="validateNik()" maxlength="16" required placeholder="3209xxxxxxxxxxxx"
-                                class="block w-full font-mono font-bold text-xs px-3 py-2.5 border rounded-xl bg-primary-container text-on-surface focus:ring-2 focus:ring-secondary/40"
-                                :class="nikInput.length === 16 ? 'border-secondary' : 'border-outline-variant'">
+                            <input type="text" name="nik_pengambil" x-model="nikInput" @input="validateNik()" :readonly="isNikLocked" maxlength="16" required placeholder="3209xxxxxxxxxxxx"
+                                class="block w-full font-mono font-bold text-xs px-3 py-2.5 border rounded-xl focus:ring-2 focus:ring-secondary/40"
+                                :class="[(nikInput.length === 16 ? 'border-secondary' : 'border-outline-variant'), isNikLocked ? 'bg-surface-container text-on-surface-variant cursor-not-allowed pointer-events-none select-none' : 'bg-primary-container text-on-surface']">
                             <div class="flex items-center justify-between text-[10px] mt-1">
                                 <span :class="nikInput.length === 16 ? 'text-secondary font-bold' : 'text-on-surface-variant'">
                                     <span x-text="nikInput.length">0</span> / 16 Digit
@@ -328,8 +332,44 @@
 function verifikasiPage() {
     return {
         kapasitas: 'prinsipal',
+        hubunganPengambil: 'Pihak Berperkara Langsung (Prinsipal - Istri)',
+        arsipData: {
+            suami: @json($selectedArsip->nama_suami ?? ''),
+            istri: @json($selectedArsip->nama_istri ?? ''),
+            nik_suami: @json($selectedArsip->nik_suami ?? ''),
+            nik_istri: @json($selectedArsip->nik_istri ?? ''),
+        },
+        namaInput: '',
         nikInput: '',
         formError: '',
+
+        get isPrinsipal() {
+            return this.hubunganPengambil === 'Pihak Berperkara Langsung (Prinsipal - Suami)'
+                || this.hubunganPengambil === 'Pihak Berperkara Langsung (Prinsipal - Istri)';
+        },
+
+        get isNikLocked() {
+            if (this.hubunganPengambil === 'Pihak Berperkara Langsung (Prinsipal - Suami)') {
+                return Boolean(this.arsipData.nik_suami);
+            }
+            if (this.hubunganPengambil === 'Pihak Berperkara Langsung (Prinsipal - Istri)') {
+                return Boolean(this.arsipData.nik_istri);
+            }
+            return false;
+        },
+
+        syncPengambilByHubungan() {
+            if (this.hubunganPengambil === 'Pihak Berperkara Langsung (Prinsipal - Suami)') {
+                this.namaInput = this.arsipData.suami || '';
+                this.nikInput = (this.arsipData.nik_suami || '').replace(/[^0-9]/g, '').slice(0, 16);
+            } else if (this.hubunganPengambil === 'Pihak Berperkara Langsung (Prinsipal - Istri)') {
+                this.namaInput = this.arsipData.istri || '';
+                this.nikInput = (this.arsipData.nik_istri || '').replace(/[^0-9]/g, '').slice(0, 16);
+            } else {
+                this.namaInput = '';
+                this.nikInput = '';
+            }
+        },
 
         cameraTab: 'webcam',
         webcamActive: false,

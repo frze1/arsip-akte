@@ -275,7 +275,7 @@
                                     <div class="flex items-center justify-end gap-1.5 flex-wrap">
                                         @if ($arsip->status === 'Tersedia')
                                             <!-- Button: Proses Pengambilan (Primary Action) -->
-                                            <button @click="openPengambilanModal({{ $arsip->id }}, '{{ addslashes($arsip->nomor_akta_cerai) }}', '{{ addslashes($arsip->nomor_perkara) }}', '{{ addslashes($arsip->nama_suami) }}', '{{ addslashes($arsip->nama_istri) }}', '{{ addslashes($arsip->lokasi_lengkap) }}')"
+                                            <button @click="openPengambilanModal({{ $arsip->id }}, '{{ addslashes($arsip->nomor_akta_cerai) }}', '{{ addslashes($arsip->nomor_perkara) }}', '{{ addslashes($arsip->nama_suami) }}', '{{ addslashes($arsip->nama_istri) }}', '{{ addslashes($arsip->lokasi_lengkap) }}', '{{ addslashes($arsip->nik_suami ?? '') }}', '{{ addslashes($arsip->nik_istri ?? '') }}')"
                                                 class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-secondary hover:bg-secondary/90 text-on-secondary font-bold rounded-lg text-xs shadow-xs transition cursor-pointer">
                                                 <span class="material-symbols-outlined text-[16px]">how_to_reg</span>
                                                 <span>Proses Ambil</span>
@@ -400,7 +400,7 @@
                             <span class="w-2 h-2 rounded-full bg-secondary"></span>
                             1. Kapasitas Penerima Dokumen <span class="text-error">*</span>
                         </label>
-                        <select name="hubungan_pengambil" required class="block w-full px-3 py-2.5 text-xs font-semibold border border-outline-variant rounded-xl bg-surface-container focus:ring-2 focus:ring-secondary/40 text-on-surface">
+                        <select name="hubungan_pengambil" x-model="hubunganPengambil" @change="syncPengambilByHubungan()" required class="block w-full px-3 py-2.5 text-xs font-semibold border border-outline-variant rounded-xl bg-surface-container focus:ring-2 focus:ring-secondary/40 text-on-surface">
                             <option value="Pihak Berperkara Langsung (Prinsipal - Suami)">Pihak Berperkara Langsung (Prinsipal - Suami)</option>
                             <option value="Pihak Berperkara Langsung (Prinsipal - Istri)">Pihak Berperkara Langsung (Prinsipal - Istri)</option>
                             <option value="Kuasa Hukum / Advokat (Surat Kuasa Khusus)">Kuasa Hukum / Advokat (Surat Kuasa Khusus)</option>
@@ -420,8 +420,12 @@
                             <label class="block text-[11px] font-bold text-on-surface mb-1">
                                 Nama Lengkap Pengambil (Sesuai KTP-el) <span class="text-error">*</span>
                             </label>
-                            <input type="text" name="nama_pengambil" required placeholder="Contoh: Siti Aminah / Ahmad Fauzi"
-                                class="block w-full px-3 py-2.5 text-xs border border-outline-variant rounded-xl bg-primary-container text-on-surface font-semibold focus:ring-2 focus:ring-secondary/40">
+                            <input type="text" name="nama_pengambil" x-model="namaInput" :readonly="isPrinsipal" required placeholder="Contoh: Siti Aminah / Ahmad Fauzi"
+                                class="block w-full px-3 py-2.5 text-xs border border-outline-variant rounded-xl font-semibold focus:ring-2 focus:ring-secondary/40"
+                                :class="isPrinsipal ? 'bg-surface-container text-on-surface-variant cursor-not-allowed pointer-events-none select-none' : 'bg-primary-container text-on-surface'">
+                            <span x-show="isPrinsipal" class="text-[10px] text-secondary font-medium block mt-1">
+                                *Otomatis terisi &amp; dikunci sesuai data arsip pihak perkara.
+                            </span>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -430,9 +434,9 @@
                                 <label class="block text-[11px] font-bold text-on-surface mb-1">
                                     NIK Pengambil (16 Digit) <span class="text-error">*</span>
                                 </label>
-                                <input type="text" name="nik_pengambil" x-model="nikInput" @input="validateNik()" maxlength="16" required placeholder="3209xxxxxxxxxxxx"
-                                    class="block w-full font-mono px-3 py-2 text-xs border rounded-xl bg-primary-container text-on-surface font-bold focus:ring-2 focus:ring-secondary/40"
-                                    :class="nikInput.length === 16 ? 'border-secondary' : 'border-outline-variant'">
+                                <input type="text" name="nik_pengambil" x-model="nikInput" @input="validateNik()" :readonly="isNikLocked" maxlength="16" required placeholder="3209xxxxxxxxxxxx"
+                                    class="block w-full font-mono px-3 py-2 text-xs border rounded-xl font-bold focus:ring-2 focus:ring-secondary/40"
+                                    :class="[(nikInput.length === 16 ? 'border-secondary' : 'border-outline-variant'), isNikLocked ? 'bg-surface-container text-on-surface-variant cursor-not-allowed pointer-events-none select-none' : 'bg-primary-container text-on-surface']">
                                 <div class="flex items-center justify-between text-[10px] mt-1">
                                     <span :class="nikInput.length === 16 ? 'text-secondary font-bold' : 'text-on-surface-variant'">
                                         <span x-text="nikInput.length">0</span> / 16 Digit
@@ -663,9 +667,13 @@ function arsipApp() {
             nomor_perkara: '',
             suami: '',
             istri: '',
-            lokasi: ''
+            lokasi: '',
+            nik_suami: '',
+            nik_istri: ''
         },
 
+        hubunganPengambil: 'Pihak Berperkara Langsung (Prinsipal - Suami)',
+        namaInput: '',
         nikInput: '',
         formError: '',
 
@@ -687,9 +695,38 @@ function arsipApp() {
             this.modalPdf = true;
         },
 
-        openPengambilanModal(id, nomor_akta, nomor_perkara, suami, istri, lokasi) {
-            this.selectedArsip = { id, nomor_akta, nomor_perkara, suami, istri, lokasi };
-            this.nikInput = '';
+        get isPrinsipal() {
+            return this.hubunganPengambil === 'Pihak Berperkara Langsung (Prinsipal - Suami)'
+                || this.hubunganPengambil === 'Pihak Berperkara Langsung (Prinsipal - Istri)';
+        },
+
+        get isNikLocked() {
+            if (this.hubunganPengambil === 'Pihak Berperkara Langsung (Prinsipal - Suami)') {
+                return Boolean(this.selectedArsip.nik_suami);
+            }
+            if (this.hubunganPengambil === 'Pihak Berperkara Langsung (Prinsipal - Istri)') {
+                return Boolean(this.selectedArsip.nik_istri);
+            }
+            return false;
+        },
+
+        syncPengambilByHubungan() {
+            if (this.hubunganPengambil === 'Pihak Berperkara Langsung (Prinsipal - Suami)') {
+                this.namaInput = this.selectedArsip.suami || '';
+                this.nikInput = (this.selectedArsip.nik_suami || '').replace(/[^0-9]/g, '').slice(0, 16);
+            } else if (this.hubunganPengambil === 'Pihak Berperkara Langsung (Prinsipal - Istri)') {
+                this.namaInput = this.selectedArsip.istri || '';
+                this.nikInput = (this.selectedArsip.nik_istri || '').replace(/[^0-9]/g, '').slice(0, 16);
+            } else {
+                this.namaInput = '';
+                this.nikInput = '';
+            }
+        },
+
+        openPengambilanModal(id, nomor_akta, nomor_perkara, suami, istri, lokasi, nik_suami = '', nik_istri = '') {
+            this.selectedArsip = { id, nomor_akta, nomor_perkara, suami, istri, lokasi, nik_suami, nik_istri };
+            this.hubunganPengambil = 'Pihak Berperkara Langsung (Prinsipal - Suami)';
+            this.syncPengambilByHubungan();
             this.formError = '';
             this.webcamCaptured = false;
             this.webcamSnapshotData = '';
