@@ -385,8 +385,14 @@
                 </div>
 
                 <!-- Form Body -->
-                <form :action="'/arsip/' + selectedArsip.id + '/ambil'" method="POST" enctype="multipart/form-data" class="p-6 space-y-5">
+                <form :action="'/arsip/' + selectedArsip.id + '/ambil'" method="POST" enctype="multipart/form-data" @submit="validatePengambilanForm($event)" class="p-6 space-y-5">
                     @csrf
+
+                    <!-- Inline Validation Alert (Modal tetap terbuka saat ada error) -->
+                    <div x-show="formError" x-cloak class="flex items-start gap-2.5 p-3.5 rounded-xl bg-error-container text-on-error-container border border-error/30 text-xs font-semibold">
+                        <span class="material-symbols-outlined text-[18px] shrink-0 text-error">error</span>
+                        <span x-text="formError"></span>
+                    </div>
 
                     <!-- 1. Kapasitas & Hak Penerima Dokumen -->
                     <div class="space-y-2">
@@ -508,7 +514,7 @@
 
                         <!-- File Upload Option -->
                         <div x-show="cameraTab === 'file'" class="space-y-1">
-                            <input type="file" name="foto_wajah_file" accept="image/*" capture="user"
+                            <input type="file" name="foto_wajah_file" x-ref="fotoWajahFile" accept="image/*" capture="user"
                                 class="block w-full text-xs text-on-surface-variant file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-primary-container file:text-on-surface hover:file:bg-secondary hover:file:text-on-secondary border border-outline-variant rounded-xl p-1 bg-surface-container-lowest">
                             <span class="text-[10px] text-on-surface-variant block">*Kompresi otomatis maksimal 2 MB di server.</span>
                         </div>
@@ -517,11 +523,11 @@
                     <!-- 4. Foto Berkas Pendukung (KTP / Surat Kuasa) -->
                     <div>
                         <label class="block text-xs font-bold text-on-surface mb-1">
-                            Foto Berkas Pendukung (KTP Pengambil / Surat Kuasa)
+                            Foto Berkas Pendukung (KTP Pengambil / Surat Kuasa) <span class="text-error">*</span>
                         </label>
-                        <input type="file" name="foto_berkas_file" accept="image/*,application/pdf"
+                        <input type="file" name="foto_berkas_file" x-ref="fotoBerkasFile" accept="image/*,application/pdf" required
                             class="block w-full text-xs text-on-surface-variant file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-surface-container file:text-on-surface hover:file:bg-surface-container-high border border-outline-variant rounded-xl p-1 bg-surface-container-lowest">
-                        <span class="text-[10px] text-on-surface-variant block mt-0.5">*Unggah foto/scan bukti fisik KTP-el atau Surat Kuasa asli.</span>
+                        <span class="text-[10px] text-on-surface-variant block mt-0.5">*Wajib unggah foto/scan bukti fisik KTP-el atau Surat Kuasa asli.</span>
                     </div>
 
                     <!-- 5. Catatan -->
@@ -661,6 +667,7 @@ function arsipApp() {
         },
 
         nikInput: '',
+        formError: '',
 
         cameraTab: 'webcam',
         webcamActive: false,
@@ -683,14 +690,45 @@ function arsipApp() {
         openPengambilanModal(id, nomor_akta, nomor_perkara, suami, istri, lokasi) {
             this.selectedArsip = { id, nomor_akta, nomor_perkara, suami, istri, lokasi };
             this.nikInput = '';
+            this.formError = '';
             this.webcamCaptured = false;
             this.webcamSnapshotData = '';
             this.cameraTab = 'webcam';
+            if (this.$refs.fotoWajahFile) this.$refs.fotoWajahFile.value = '';
+            if (this.$refs.fotoBerkasFile) this.$refs.fotoBerkasFile.value = '';
             this.modalPengambilan = true;
 
             this.$nextTick(() => {
                 this.startWebcam();
             });
+        },
+
+        validatePengambilanForm(event) {
+            this.formError = '';
+
+            if (this.nikInput.length !== 16) {
+                event.preventDefault();
+                this.formError = 'NIK Pengambil wajib diisi tepat 16 digit angka.';
+                alert(this.formError);
+                return;
+            }
+
+            const hasWajahFile = this.$refs.fotoWajahFile && this.$refs.fotoWajahFile.files && this.$refs.fotoWajahFile.files.length > 0;
+            const hasWajahWebcam = Boolean(this.webcamSnapshotData);
+            if (!hasWajahFile && !hasWajahWebcam) {
+                event.preventDefault();
+                this.formError = 'Foto Wajah Penerima Dokumen wajib diambil melalui webcam atau diunggah dari berkas.';
+                alert(this.formError);
+                return;
+            }
+
+            const hasBerkasFile = this.$refs.fotoBerkasFile && this.$refs.fotoBerkasFile.files && this.$refs.fotoBerkasFile.files.length > 0;
+            if (!hasBerkasFile) {
+                event.preventDefault();
+                this.formError = 'Foto Berkas Pendukung (KTP Pengambil / Surat Kuasa) wajib diunggah.';
+                alert(this.formError);
+                return;
+            }
         },
 
         closePengambilanModal() {
