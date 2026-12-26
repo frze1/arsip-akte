@@ -152,23 +152,15 @@
         </div>
     </footer>
 
-    <!-- Mobile Bottom Navigation Bar (4 Menus) -->
+    <!-- Mobile Bottom Navigation Bar (2 Menus) -->
     <div class="xl:hidden bg-secondary border-t border-secondary-container/20 px-4 py-2 flex items-center justify-around text-[10px] font-bold text-on-secondary fixed bottom-0 left-0 right-0 z-40 no-print shadow-lg">
         <a href="{{ route('dashboard') }}" class="flex flex-col items-center gap-0.5 {{ request()->routeIs('dashboard') ? 'text-secondary-fixed font-black' : 'opacity-80' }}">
             <span class="material-symbols-outlined text-[20px]">dashboard</span>
             <span>Dashboard</span>
         </a>
         <a href="{{ route('arsip.index') }}" class="flex flex-col items-center gap-0.5 {{ request()->routeIs('arsip.index') ? 'text-secondary-fixed font-black' : 'opacity-80' }}">
-            <span class="material-symbols-outlined text-[20px]">search</span>
-            <span>Pencarian</span>
-        </a>
-        <a href="{{ route('arsip.detail-berkas') }}" class="flex flex-col items-center gap-0.5 {{ request()->routeIs('arsip.detail-berkas*') || request()->routeIs('arsip.show') ? 'text-secondary-fixed font-black' : 'opacity-80' }}">
-            <span class="material-symbols-outlined text-[20px]">description</span>
-            <span>Detail</span>
-        </a>
-        <a href="{{ route('pengambilan.verifikasi') }}" class="flex flex-col items-center gap-0.5 {{ request()->routeIs('pengambilan.verifikasi*') ? 'text-secondary-fixed font-black' : 'opacity-80' }}">
-            <span class="material-symbols-outlined text-[20px]">verified</span>
-            <span>Verifikasi</span>
+            <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+            <span>Data Arsip</span>
         </a>
     </div>
 
