@@ -257,24 +257,76 @@ class ArsipController extends Controller
 
     public function destroy(ArsipAkte $arsip)
     {
-        // Remove uploaded files
-        if ($arsip->file_akta_pdf && Storage::disk('public')->exists($arsip->file_akta_pdf)) {
-            Storage::disk('public')->delete($arsip->file_akta_pdf);
-        }
-
+        // Soft delete related handover record first (keep physical files intact for restore)
         if ($arsip->pengambilan) {
-            if ($arsip->pengambilan->foto_wajah && Storage::disk('public')->exists($arsip->pengambilan->foto_wajah)) {
-                Storage::disk('public')->delete($arsip->pengambilan->foto_wajah);
-            }
-            if ($arsip->pengambilan->foto_berkas && Storage::disk('public')->exists($arsip->pengambilan->foto_berkas)) {
-                Storage::disk('public')->delete($arsip->pengambilan->foto_berkas);
-            }
+            $arsip->pengambilan->delete();
         }
 
         $arsip->delete();
 
         return redirect()->route('arsip.index')
-            ->with('success', "Arsip Akte Cerai berhasil dihapus dari sistem.");
+            ->with('success', "Arsip Akte Cerai No. {$arsip->nomor_akta_cerai} dipindahkan ke arsip terhapus dan masih dapat dipulihkan.");
+    }
+
+    /**
+     * Daftar arsip yang sudah di-soft-delete (tong sampah)
+     */
+    public function trash()
+    {
+        $trashedArsip = ArsipAkte::onlyTrashed()
+            ->with(['pengambilan' => fn ($query) => $query->withTrashed()])
+            ->latest('deleted_at')
+            ->paginate(15);
+
+        return view('arsip.trash', compact('trashedArsip'));
+    }
+
+    /**
+     * Pulihkan data arsip dari soft delete
+     */
+    public function restore(int $id)
+    {
+        $arsip = ArsipAkte::onlyTrashed()->findOrFail($id);
+        $arsip->restore();
+
+        $pengambilan = $arsip->pengambilan()->withTrashed()->first();
+        if ($pengambilan && $pengambilan->trashed()) {
+            $pengambilan->restore();
+        }
+
+        return redirect()->route('arsip.trash')
+            ->with('success', "Arsip Akte Cerai No. {$arsip->nomor_akta_cerai} berhasil dipulihkan.");
+    }
+
+    /**
+     * Hapus permanen beserta file fisik dari storage
+     */
+    public function forceDelete(int $id)
+    {
+        $arsip = ArsipAkte::onlyTrashed()
+            ->with(['pengambilan' => fn ($query) => $query->withTrashed()])
+            ->findOrFail($id);
+
+        if ($arsip->file_akta_pdf && Storage::disk('public')->exists($arsip->file_akta_pdf)) {
+            Storage::disk('public')->delete($arsip->file_akta_pdf);
+        }
+
+        $pengambilan = $arsip->pengambilan()->withTrashed()->first();
+        if ($pengambilan) {
+            if ($pengambilan->foto_wajah && Storage::disk('public')->exists($pengambilan->foto_wajah)) {
+                Storage::disk('public')->delete($pengambilan->foto_wajah);
+            }
+            if ($pengambilan->foto_berkas && Storage::disk('public')->exists($pengambilan->foto_berkas)) {
+                Storage::disk('public')->delete($pengambilan->foto_berkas);
+            }
+            $pengambilan->forceDelete();
+        }
+
+        $nomorAkta = $arsip->nomor_akta_cerai;
+        $arsip->forceDelete();
+
+        return redirect()->route('arsip.trash')
+            ->with('success', "Arsip Akte Cerai No. {$nomorAkta} dan seluruh file fisiknya telah dihapus permanen.");
     }
 
     /**
