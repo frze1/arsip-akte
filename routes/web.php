@@ -40,6 +40,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/arsip', [ArsipController::class, 'store'])->name('arsip.store');
     Route::get('/arsip/template', [ArsipController::class, 'downloadTemplate'])->name('arsip.template');
     Route::post('/arsip/import', [ArsipController::class, 'import'])->name('arsip.import');
+    Route::get('/arsip/terhapus', [ArsipController::class, 'trash'])->name('arsip.trash');
+    Route::post('/arsip/{id}/restore', [ArsipController::class, 'restore'])->name('arsip.restore');
+    Route::delete('/arsip/{id}/force-delete', [ArsipController::class, 'forceDelete'])->name('arsip.force-delete');
     Route::get('/arsip/{arsip}', [ArsipController::class, 'show'])->name('arsip.show');
     Route::get('/arsip/{arsip}/edit', [ArsipController::class, 'edit'])->name('arsip.edit');
     Route::put('/arsip/{arsip}', [ArsipController::class, 'update'])->name('arsip.update');

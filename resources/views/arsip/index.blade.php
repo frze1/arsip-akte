@@ -62,6 +62,11 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
+            <a href="{{ route('arsip.trash') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg text-xs font-semibold border border-outline-variant/40 transition shadow-xs" title="Lihat Arsip Terhapus">
+                <span class="material-symbols-outlined text-[17px] text-on-surface-variant">delete_sweep</span>
+                <span>Arsip Terhapus</span>
+            </a>
+
             <a href="{{ route('arsip.template') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg text-xs font-semibold border border-outline-variant/40 transition shadow-xs" title="Unduh Format Excel">
                 <span class="material-symbols-outlined text-[17px] text-secondary">download</span>
                 <span>Format Excel</span>
