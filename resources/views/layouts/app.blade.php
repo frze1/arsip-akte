@@ -51,19 +51,13 @@
                     </div>
                 </a>
 
-                <!-- 4 Navigation Links Sesuai stitch_arsip_akte_cerai_ui -->
+                <!-- Navigation Links -->
                 <nav class="hidden xl:flex items-center gap-1.5" data-active-classes="bg-primary-container text-on-surface font-bold rounded-lg px-3.5 py-2 shadow-xs">
                     <a href="{{ route('dashboard') }}" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-colors {{ request()->routeIs('dashboard') ? 'bg-primary-container text-on-surface shadow-xs' : 'text-on-secondary hover:bg-secondary-container/20' }}">
                         Dashboard
                     </a>
                     <a href="{{ route('arsip.index') }}" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-colors {{ request()->routeIs('arsip.index') ? 'bg-primary-container text-on-surface shadow-xs' : 'text-on-secondary hover:bg-secondary-container/20' }}">
-                        Pencarian &amp; Arsip
-                    </a>
-                    <a href="{{ route('arsip.detail-berkas') }}" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-colors {{ request()->routeIs('arsip.detail-berkas*') || request()->routeIs('arsip.show') ? 'bg-primary-container text-on-surface shadow-xs' : 'text-on-secondary hover:bg-secondary-container/20' }}">
-                        Detail Berkas
-                    </a>
-                    <a href="{{ route('pengambilan.verifikasi') }}" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-colors {{ request()->routeIs('pengambilan.verifikasi*') ? 'bg-primary-container text-on-surface shadow-xs' : 'text-on-secondary hover:bg-secondary-container/20' }}">
-                        Verifikasi Pengambilan
+                        Data Arsip
                     </a>
                 </nav>
             </div>
