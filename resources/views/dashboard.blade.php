@@ -2,6 +2,139 @@
 
 @section('title', 'Dashboard Statistik Arsip - Meja III PA Sumber')
 
+@push('styles')
+<style>
+    body.dashboard-theme {
+        --color-primary: #00843d;
+        --color-primary-container: #ffffff;
+        --color-on-primary: #ffffff;
+        --color-on-primary-container: #145b35;
+        --color-inverse-primary: #a6ddb9;
+        --color-secondary: #00843d;
+        --color-secondary-container: #38a567;
+        --color-on-secondary: #ffffff;
+        --color-on-secondary-container: #064524;
+        --color-secondary-fixed: #d8f4e1;
+        --color-secondary-fixed-dim: #b6e7c7;
+        --color-on-secondary-fixed: #063a1f;
+        --color-on-secondary-fixed-variant: #17663a;
+        --color-tertiary: #176b9b;
+        --color-tertiary-container: #e8f2fb;
+        --color-on-tertiary: #ffffff;
+        --color-on-tertiary-container: #315f85;
+        --color-surface: #f4f6f5;
+        --color-surface-dim: #e2e8e4;
+        --color-surface-bright: #ffffff;
+        --color-surface-variant: #edf1ee;
+        --color-surface-container-lowest: #ffffff;
+        --color-surface-container-low: #ffffff;
+        --color-surface-container: #f3f5f4;
+        --color-surface-container-high: #edf1ee;
+        --color-surface-container-highest: #e7ece9;
+        --color-on-surface: #1f2d3d;
+        --color-on-surface-variant: #65756b;
+        --color-inverse-surface: #1f2d3d;
+        --color-inverse-on-surface: #f4f6f5;
+        --color-outline: #7a8980;
+        --color-outline-variant: #dce3de;
+        background-color: var(--color-surface);
+        color: var(--color-on-surface);
+    }
+
+    .dashboard-theme .stat-icon-total {
+        background: #eaf3fb;
+        color: #377caf;
+    }
+
+    .dashboard-theme .stat-icon-available {
+        background: #fff1e7;
+        color: #e66d19;
+    }
+
+    .dashboard-theme .stat-icon-collected {
+        background: #e8f5ed;
+        color: #00843d;
+    }
+
+    .dashboard-theme .stat-number-total {
+        color: #377caf;
+    }
+
+    .dashboard-theme .stat-number-available {
+        color: #e66d19;
+    }
+
+    .dashboard-theme .stat-number-collected {
+        color: #00843d;
+    }
+
+    .dashboard-theme .hero-outline-button {
+        border: 1px solid #d5ded8;
+        background: #ffffff;
+        color: #263448;
+    }
+
+    .dashboard-theme .hero-outline-button:hover {
+        border-color: #00843d;
+        background: #00843d;
+        color: #ffffff;
+    }
+
+    .dashboard-theme .recent-status {
+        background: #e8f5ed;
+        color: #176b3d;
+    }
+
+    .dashboard-theme .recent-detail-button {
+        border: 1px solid #d5ded8;
+        background: #ffffff;
+        color: #176b3d;
+    }
+
+    .dashboard-theme .recent-detail-button:hover {
+        border-color: #00843d;
+        background: #00843d;
+        color: #ffffff;
+    }
+
+    @media (min-width: 768px) {
+        body.dashboard-theme nav.dashboard-main-nav {
+            display: flex;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        body.dashboard-theme .dashboard-mobile-nav {
+            display: none;
+        }
+
+        body.dashboard-theme .dashboard-hero-row {
+            flex-direction: row;
+            align-items: center;
+        }
+
+        body.dashboard-theme .dashboard-mosaic {
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+        }
+
+        body.dashboard-theme .dashboard-chart-card {
+            grid-column: span 8 / span 8;
+        }
+
+        body.dashboard-theme .dashboard-protocol-card {
+            grid-column: span 4 / span 4;
+        }
+    }
+
+    @media (max-width: 767px) {
+        body.dashboard-theme main {
+            padding-bottom: 3.5rem;
+        }
+    }
+</style>
+@endpush
+
 @section('content')
 <div x-data="dashboardApp()" class="flex flex-col w-full">
 
@@ -9,7 +142,7 @@
     <div class="w-full px-4 sm:px-6 lg:px-8 pt-4 pb-8 bg-gradient-to-b from-surface-container to-surface">
         
         <!-- Welcome Header Panel -->
-        <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-4 pb-4">
+        <div class="dashboard-hero-row flex flex-col justify-between gap-4 pb-4">
             <div class="flex flex-col gap-1 max-w-3xl">
                 <div class="flex flex-wrap items-center gap-2 mb-1">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary text-on-secondary text-xs font-bold tracking-wide shadow-xs">
@@ -31,7 +164,7 @@
 
             <!-- Quick Action Buttons -->
             <div class="flex flex-wrap items-center gap-2">
-                <a href="{{ route('arsip.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary-container hover:bg-secondary text-on-surface hover:text-on-secondary transition-all shadow-sm font-bold text-xs group">
+                <a href="{{ route('arsip.index') }}" class="hero-outline-button inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-on-surface transition-all shadow-sm font-bold text-xs group">
                     <span class="material-symbols-outlined text-[19px] text-secondary group-hover:text-on-secondary transition-colors">manage_search</span>
                     <span>Pencarian Cepat Arsip</span>
                 </a>
@@ -42,20 +175,6 @@
             </div>
         </div>
 
-        <!-- Live Search Bar -->
-        <div class="mt-2 p-3 sm:p-4 rounded-2xl bg-surface-container-low shadow-sm border border-outline-variant/30">
-            <form method="GET" action="{{ route('arsip.index') }}" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <div class="relative flex-1">
-                    <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
-                    <input type="text" name="q" placeholder="Ketik Nomor Perkara (cth: 1425/Pdt.G/2024/PA.Sbr) atau NIK / Nama Pemilik Akta..."
-                        class="w-full pl-11 pr-4 py-3 rounded-xl bg-primary-container text-on-surface placeholder:text-on-surface-variant/60 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-secondary/50 shadow-inner">
-                </div>
-                <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-secondary hover:bg-secondary/90 text-on-secondary font-bold text-xs shadow-sm transition cursor-pointer">
-                    <span class="material-symbols-outlined text-[18px]">search</span>
-                    <span>Telusuri Arsip</span>
-                </button>
-            </form>
-        </div>
     </div>
 
     <!-- Main Content Layout (Stats + Interactive Mosaic) -->
@@ -70,13 +189,13 @@
                         <span class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Register Buku Fisik</span>
                         <h3 class="text-sm font-bold text-on-surface mt-0.5">Total Arsip Terdata</h3>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-secondary text-on-secondary flex items-center justify-center shadow-xs shrink-0">
+                    <div class="stat-icon-total w-11 h-11 rounded-xl flex items-center justify-center shadow-xs shrink-0">
                         <span class="material-symbols-outlined text-[24px]">folder_special</span>
                     </div>
                 </div>
                 <div>
                     <div class="flex items-baseline gap-2">
-                        <span class="text-3xl font-extrabold text-on-surface">{{ number_format($stats['total']) }}</span>
+                        <span class="stat-number-total text-3xl font-extrabold">{{ number_format($stats['total']) }}</span>
                         <span class="text-xs text-on-surface-variant font-semibold">Berkas Fisik</span>
                     </div>
                     <p class="mt-2 text-[11px] text-on-surface-variant flex items-center gap-1">
@@ -93,13 +212,13 @@
                         <span class="text-[10px] font-bold uppercase tracking-wider text-secondary">Penyimpanan Aktif Meja III</span>
                         <h3 class="text-sm font-bold text-on-surface mt-0.5">Belum Diambil (Tersedia)</h3>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-primary-container text-secondary flex items-center justify-center shadow-xs shrink-0">
+                    <div class="stat-icon-available w-11 h-11 rounded-xl flex items-center justify-center shadow-xs shrink-0">
                         <span class="material-symbols-outlined text-[24px]">shelves</span>
                     </div>
                 </div>
                 <div>
                     <div class="flex items-baseline gap-2">
-                        <span class="text-3xl font-extrabold text-secondary">{{ number_format($stats['tersedia']) }}</span>
+                        <span class="stat-number-available text-3xl font-extrabold">{{ number_format($stats['tersedia']) }}</span>
                         <span class="text-xs text-on-surface-variant font-semibold">Berkas Siap</span>
                     </div>
                     <div class="mt-2 flex items-center gap-1.5">
@@ -118,13 +237,13 @@
                         <span class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Validasi Serah Terima</span>
                         <h3 class="text-sm font-bold text-on-surface mt-0.5">Arsip Sudah Diambil</h3>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-surface-container-highest text-on-surface flex items-center justify-center shadow-xs shrink-0">
+                    <div class="stat-icon-collected w-11 h-11 rounded-xl flex items-center justify-center shadow-xs shrink-0">
                         <span class="material-symbols-outlined text-[24px]">how_to_reg</span>
                     </div>
                 </div>
                 <div>
                     <div class="flex items-baseline gap-2">
-                        <span class="text-3xl font-extrabold text-on-surface">{{ number_format($stats['sudah_diambil']) }}</span>
+                        <span class="stat-number-collected text-3xl font-extrabold">{{ number_format($stats['sudah_diambil']) }}</span>
                         <span class="text-xs text-on-surface-variant font-semibold">Telah Diserahkan</span>
                     </div>
                     <p class="mt-2 text-[11px] text-on-surface-variant flex items-center gap-1">
@@ -136,10 +255,10 @@
         </div>
 
         <!-- Visual Infographic & Operational Status Mosaic (Stitch UI) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="dashboard-mosaic grid grid-cols-1 gap-6 items-stretch">
             
             <!-- Operational Progress & Hourly Graphic -->
-            <div class="lg:col-span-8 p-5 rounded-2xl bg-surface-container-low shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+            <div class="dashboard-chart-card p-5 rounded-2xl bg-surface-container-low shadow-sm border border-outline-variant/30 flex flex-col justify-between">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-surface-container">
                     <div>
                         <span class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Performa Pelayanan Hari Ini</span>
@@ -159,14 +278,14 @@
                     </div>
                     
                     <svg class="w-full h-20 overflow-visible" preserveAspectRatio="none" viewBox="0 0 600 70">
-                        <line x1="0" y1="65" x2="600" y2="65" stroke="#cfc5bc" stroke-width="1.5" stroke-dasharray="4"></line>
-                        <line x1="0" y1="35" x2="600" y2="35" stroke="#cfc5bc" stroke-width="1" stroke-dasharray="4" opacity="0.4"></line>
+                        <line x1="0" y1="65" x2="600" y2="65" stroke="#d8dfda" stroke-width="1.5" stroke-dasharray="4"></line>
+                        <line x1="0" y1="35" x2="600" y2="35" stroke="#d8dfda" stroke-width="1" stroke-dasharray="4" opacity="0.4"></line>
                         <!-- Dynamic Curve Line -->
-                        <path d="M 0,60 Q 100,50 200,25 T 400,18 T 600,45" fill="none" stroke="#934938" stroke-width="3" stroke-linecap="round"></path>
+                        <path d="M 0,60 Q 100,50 200,25 T 400,18 T 600,45" fill="none" stroke="#00843d" stroke-width="3" stroke-linecap="round"></path>
                         <!-- Circles on nodes -->
-                        <circle cx="200" cy="25" r="5" fill="#f8ede3" stroke="#934938" stroke-width="2.5"></circle>
-                        <circle cx="400" cy="18" r="6" fill="#934938" stroke="#f8ede3" stroke-width="2"></circle>
-                        <circle cx="550" cy="40" r="5" fill="#f8ede3" stroke="#934938" stroke-width="2.5"></circle>
+                        <circle cx="200" cy="25" r="5" fill="#ffffff" stroke="#00843d" stroke-width="2.5"></circle>
+                        <circle cx="400" cy="18" r="6" fill="#00843d" stroke="#ffffff" stroke-width="2"></circle>
+                        <circle cx="550" cy="40" r="5" fill="#ffffff" stroke="#00843d" stroke-width="2.5"></circle>
                     </svg>
 
                     <div class="grid grid-cols-4 pt-2 text-center text-on-surface-variant text-[11px] font-medium">
@@ -197,7 +316,7 @@
             </div>
 
             <!-- Protocol & Court Archival Guidance Card -->
-            <div class="lg:col-span-4 p-5 rounded-2xl bg-surface-container-low shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+            <div class="dashboard-protocol-card p-5 rounded-2xl bg-surface-container-low shadow-sm border border-outline-variant/30 flex flex-col justify-between">
                 <div>
                     <div class="flex items-center gap-2 mb-3">
                         <div class="w-8 h-8 rounded-lg bg-secondary text-on-secondary flex items-center justify-center">
@@ -298,14 +417,14 @@
                                         {{ $item->petugas?->name ?? 'Petugas Loket' }}
                                     </td>
                                     <td class="py-3.5 px-4 text-center">
-                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-surface text-[10px] font-bold shadow-xs">
+                                        <span class="recent-status inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold shadow-xs">
                                             <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
                                             Selesai Diserahkan
                                         </span>
                                     </td>
                                     <td class="py-3.5 px-4 text-right">
                                         <button type="button" @click="showDetail('{{ addslashes($item->nama_pengambil) }}', '{{ addslashes($item->arsip?->nomor_perkara ?? '-') }}', '{{ addslashes($item->arsip?->nomor_akta_cerai ?? '-') }}', '{{ $item->tanggal_pengambilan->format('H:i') }} WIB, {{ $item->tanggal_pengambilan->translatedFormat('d M Y') }}', '{{ addslashes($item->petugas?->name ?? 'Petugas Loket') }}', '{{ addslashes($item->hubungan_pengambil) }}', '{{ route('pengambilan.tanda-terima', $item->arsip_akte_id) }}')"
-                                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary-container hover:bg-secondary text-on-surface hover:text-on-secondary transition font-bold text-xs shadow-xs cursor-pointer">
+                                            class="recent-detail-button inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition font-bold text-xs shadow-xs cursor-pointer">
                                             <span class="material-symbols-outlined text-[15px]">visibility</span>
                                             <span>Rincian</span>
                                         </button>

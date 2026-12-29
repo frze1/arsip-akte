@@ -27,11 +27,11 @@
 
     <!-- Action Toolbar (Hidden when printing) -->
     <div class="no-print max-w-3xl w-full mb-6 flex items-center justify-between bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
-        <a href="{{ route('arsip.index') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-emerald-800">
+        <a href="{{ route('arsip.index') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-[#00843d]">
             &larr; Kembali ke Daftar Arsip
         </a>
         <div class="flex items-center gap-2">
-            <button onclick="window.print()" class="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl shadow transition flex items-center gap-2">
+            <button onclick="window.print()" class="px-5 py-2.5 bg-[#00843d] hover:bg-[#006d32] text-white text-xs font-bold rounded-xl shadow transition flex items-center gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
                 <span>Cetak Tanda Terima (Print)</span>
             </button>
@@ -46,7 +46,7 @@
             <div class="flex items-center justify-center gap-4">
                 <div class="w-16 h-16 shrink-0 flex items-center justify-center">
                     <!-- Mahkamah Agung / Peradilan Agama Emblem SVG -->
-                    <svg class="w-14 h-14 text-emerald-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-14 h-14 text-[#00843d]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
                     </svg>
                 </div>
@@ -100,7 +100,7 @@
                 </tr>
                 <tr>
                     <td class="p-2 bg-slate-50 font-semibold text-slate-600">Penunjuk Lokasi Rak Arsip</td>
-                    <td class="p-2 font-bold text-emerald-900">{{ $arsip->lokasi_lengkap }}</td>
+                    <td class="p-2 font-bold text-[#00843d]">{{ $arsip->lokasi_lengkap }}</td>
                 </tr>
             </table>
         </div>
@@ -188,4 +188,3 @@
 
 </body>
 </html>
-
