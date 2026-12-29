@@ -2,176 +2,421 @@
 
 @section('title', 'Tambah Arsip Akta Cerai Baru - SIP-AKTA')
 
+@push('styles')
+<style>
+    body.arsip-theme {
+        --color-primary: #00843d;
+        --color-primary-container: #ffffff;
+        --color-on-primary: #ffffff;
+        --color-on-primary-container: #145b35;
+        --color-inverse-primary: #a6ddb9;
+        --color-secondary: #00843d;
+        --color-secondary-container: #38a567;
+        --color-on-secondary: #ffffff;
+        --color-on-secondary-container: #064524;
+        --color-secondary-fixed: #d8f4e1;
+        --color-secondary-fixed-dim: #b6e7c7;
+        --color-on-secondary-fixed: #063a1f;
+        --color-on-secondary-fixed-variant: #17663a;
+        --color-surface: #f3f4f3;
+        --color-surface-dim: #e2e8e4;
+        --color-surface-bright: #ffffff;
+        --color-surface-variant: #edf1ee;
+        --color-surface-container-lowest: #ffffff;
+        --color-surface-container-low: #ffffff;
+        --color-surface-container: #f3f5f4;
+        --color-surface-container-high: #edf1ee;
+        --color-surface-container-highest: #e7ece9;
+        --color-on-surface: #1f2d3d;
+        --color-on-surface-variant: #65756b;
+        --color-outline: #7a8980;
+        --color-outline-variant: #dce3de;
+        background-color: var(--color-surface);
+        color: var(--color-on-surface);
+    }
+
+    body.arsip-theme nav.arsip-main-nav .arsip-active-link {
+        background: #ffffff;
+        color: #00843d;
+    }
+
+    @media (min-width: 768px) {
+        body.arsip-theme nav.arsip-main-nav {
+            display: flex;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        body.arsip-theme .arsip-mobile-nav {
+            display: none;
+        }
+    }
+
+    @media (max-width: 767px) {
+        body.arsip-theme main {
+            padding-bottom: 3.5rem;
+        }
+    }
+
+    .arsip-form-card {
+        background-color: #ffffff;
+        border: 1px solid #e2e7e4;
+        border-radius: 14px;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        overflow: hidden;
+    }
+
+    .arsip-form-header {
+        background-color: var(--color-secondary);
+        padding: 20px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .arsip-form-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        background-color: rgba(0, 0, 0, 0.24);
+        color: #ffffff;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .arsip-form-section-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--color-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        margin-bottom: 16px;
+    }
+
+    .arsip-form-label {
+        display: block;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #243342;
+        margin-bottom: 6px;
+    }
+
+    .arsip-form-input {
+        display: block;
+        width: 100%;
+        height: 40px;
+        padding: 0 13px;
+        border: 1px solid #dde2df;
+        border-radius: 8px;
+        background-color: #eff1f0;
+        color: #1f2d3d;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+        transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .arsip-form-input::placeholder,
+    .arsip-form-textarea::placeholder {
+        color: #84918a;
+        font-weight: 400;
+    }
+
+    .arsip-form-input:focus,
+    .arsip-form-textarea:focus {
+        outline: none;
+        background-color: #ffffff;
+        border-color: var(--color-secondary);
+        box-shadow: 0 0 0 3px rgba(0, 132, 61, 0.12);
+    }
+
+    .arsip-form-input--white {
+        background-color: #ffffff;
+        border-color: #dfe4e1;
+    }
+
+    .arsip-form-select {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        padding-right: 36px;
+        font-weight: 600;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235f6f66' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        background-size: 15px 15px;
+        cursor: pointer;
+    }
+
+    .arsip-form-party-card {
+        background-color: #f3f5f4;
+        border: 1px solid #e4e9e6;
+        border-radius: 10px;
+        padding: 18px 20px;
+    }
+
+    .arsip-form-file {
+        display: block;
+        width: 100%;
+        padding: 7px 10px;
+        border: 1px solid #dde2df;
+        border-radius: 8px;
+        background-color: #ffffff;
+        font-size: 12px;
+        color: #65756b;
+        cursor: pointer;
+    }
+
+    .arsip-form-file::file-selector-button {
+        margin-right: 12px;
+        padding: 6px 14px;
+        border: 1px solid #d5dbd8;
+        border-radius: 6px;
+        background-color: #eff1f0;
+        color: #243342;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .arsip-form-file::file-selector-button:hover {
+        background-color: #e3e7e5;
+        border-color: #c5cdc9;
+    }
+
+    .arsip-form-textarea {
+        display: block;
+        width: 100%;
+        min-height: 88px;
+        padding: 10px 13px;
+        border: 1px solid #dde2df;
+        border-radius: 8px;
+        background-color: #eff1f0;
+        color: #1f2d3d;
+        font-size: 13px;
+        line-height: 1.5;
+        resize: vertical;
+        transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .arsip-form-btn-cancel {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        padding: 0 20px;
+        border-radius: 8px;
+        background-color: #ecefef;
+        color: #1f2d3d;
+        font-size: 13px;
+        font-weight: 700;
+        transition: background-color 150ms ease;
+    }
+
+    .arsip-form-btn-cancel:hover {
+        background-color: #dfe4e2;
+    }
+
+    .arsip-form-btn-submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 40px;
+        padding: 0 22px;
+        border-radius: 8px;
+        background-color: var(--color-secondary);
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 700;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+        transition: background-color 150ms ease;
+        cursor: pointer;
+    }
+
+    .arsip-form-btn-submit:hover {
+        background-color: #006d32;
+    }
+</style>
+@endpush
+
 @section('content')
 <div class="w-full px-4 sm:px-6 lg:px-8 py-6 flex justify-center">
-    <div class="w-full max-w-4xl flex flex-col gap-6">
+    <div class="w-full max-w-[960px] flex flex-col gap-5">
 
         <!-- Breadcrumb & Nav -->
-        <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2 text-xs text-on-surface-variant">
-                <a href="{{ route('arsip.index') }}" class="hover:text-secondary font-medium">Daftar Arsip</a>
-                <span>&rsaquo;</span>
-                <span class="text-on-surface font-bold">Tambah Arsip Baru</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
+            <div class="flex items-center gap-2 text-xs text-[#65756b]">
+                <a href="{{ route('arsip.index') }}" class="hover:text-secondary font-medium transition-colors">Data Arsip Akta</a>
+                <span class="text-[#99a59e]">&rsaquo;</span>
+                <span class="text-[#1f2d3d] font-bold">Tambah Arsip Baru</span>
             </div>
-            <a href="{{ route('arsip.index') }}" class="text-xs font-bold text-secondary hover:underline flex items-center gap-1">
-                &larr; Kembali ke Daftar
+            <a href="{{ route('arsip.index') }}" class="text-xs font-bold text-[#1f2d3d] hover:text-secondary inline-flex items-center gap-1.5 transition-colors">
+                <span>&larr;</span>
+                <span>Kembali ke Daftar</span>
             </a>
         </div>
 
-        <div class="bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/30 overflow-hidden">
+        <div class="arsip-form-card">
             <!-- Header Banner -->
-            <div class="bg-secondary px-6 py-4 text-on-secondary flex items-center justify-between">
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider bg-on-secondary-fixed/30 text-on-secondary px-2 py-0.5 rounded">
+            <div class="arsip-form-header">
+                <div class="min-w-0">
+                    <span class="arsip-form-badge">
                         Registrasi Buku Arsip Fisik
                     </span>
-                    <h1 class="text-lg font-bold text-on-secondary mt-1">Formulir Pendaftaran Arsip Akta Cerai</h1>
+                    <h1 class="text-lg sm:text-[21px] font-bold text-white mt-2 tracking-tight">Formulir Pendaftaran Arsip Akta Cerai</h1>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center text-on-secondary">
-                    <span class="material-symbols-outlined text-[24px]">post_add</span>
+                <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center text-white shrink-0">
+                    <span class="material-symbols-outlined text-[24px]">note_add</span>
                 </div>
             </div>
 
-            <form action="{{ route('arsip.store') }}" method="POST" enctype="multipart/form-data" class="p-6 space-y-6 text-on-surface">
+            <form action="{{ route('arsip.store') }}" method="POST" enctype="multipart/form-data" class="p-6 sm:p-8 space-y-6">
                 @csrf
 
                 <!-- Section 1: Identitas Akta Cerai & Perkara -->
                 <div>
-                    <h3 class="text-xs font-bold text-secondary uppercase tracking-wider mb-3 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-secondary"></span>
-                        1. Identitas Akta Cerai &amp; Perkara
+                    <h3 class="arsip-form-section-title">
+                        <span class="w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+                        <span>1. Identitas Akta Cerai &amp; Perkara</span>
                     </h3>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-4">
                         <div>
-                            <label class="block text-xs font-bold text-on-surface mb-1">Nomor Akta Cerai <span class="text-error">*</span></label>
-                            <input type="text" name="nomor_akta_cerai" value="{{ old('nomor_akta_cerai') }}" required placeholder="Contoh: 0812/AC/2024/PA.Sbr"
-                                class="block w-full font-mono text-xs px-3 py-2.5 border border-outline-variant rounded-xl bg-primary-container text-on-surface font-bold focus:ring-2 focus:ring-secondary/40">
+                            <label for="nomor_akta_cerai" class="arsip-form-label">Nomor Akta Cerai <span class="text-[#dc2626]">*</span></label>
+                            <input id="nomor_akta_cerai" type="text" name="nomor_akta_cerai" value="{{ old('nomor_akta_cerai') }}" required placeholder="Contoh: 0812/AC/2024/PA.Sbr"
+                                class="arsip-form-input font-medium">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-on-surface mb-1">Nomor Perkara <span class="text-error">*</span></label>
-                            <input type="text" name="nomor_perkara" value="{{ old('nomor_perkara') }}" required placeholder="Contoh: 1425/Pdt.G/2024/PA.Sbr"
-                                class="block w-full font-mono text-xs px-3 py-2.5 border border-outline-variant rounded-xl bg-primary-container text-on-surface font-bold focus:ring-2 focus:ring-secondary/40">
+                            <label for="nomor_perkara" class="arsip-form-label">Nomor Perkara <span class="text-[#dc2626]">*</span></label>
+                            <input id="nomor_perkara" type="text" name="nomor_perkara" value="{{ old('nomor_perkara') }}" required placeholder="Contoh: 1425/Pdt.G/2024/PA.Sbr"
+                                class="arsip-form-input font-medium">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-on-surface mb-1">Jenis Perkara <span class="text-error">*</span></label>
-                            <select name="jenis_perkara" required class="block w-full text-xs px-3 py-2.5 border border-outline-variant rounded-xl bg-surface-container font-semibold text-on-surface focus:ring-2 focus:ring-secondary/40">
+                            <label for="jenis_perkara" class="arsip-form-label">Jenis Perkara <span class="text-[#dc2626]">*</span></label>
+                            <select id="jenis_perkara" name="jenis_perkara" required class="arsip-form-input arsip-form-select">
                                 <option value="Cerai Gugat" {{ old('jenis_perkara') === 'Cerai Gugat' ? 'selected' : '' }}>Cerai Gugat</option>
                                 <option value="Cerai Talak" {{ old('jenis_perkara') === 'Cerai Talak' ? 'selected' : '' }}>Cerai Talak</option>
                             </select>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-on-surface mb-1">Tahun Perkara <span class="text-error">*</span></label>
-                            <input type="number" name="tahun_perkara" value="{{ old('tahun_perkara', date('Y')) }}" required min="1970" max="2100"
-                                class="block w-full text-xs px-3 py-2.5 border border-outline-variant rounded-xl bg-surface-container text-on-surface font-bold focus:ring-2 focus:ring-secondary/40">
+                            <label for="tahun_perkara" class="arsip-form-label">Tahun Perkara <span class="text-[#dc2626]">*</span></label>
+                            <input id="tahun_perkara" type="number" name="tahun_perkara" value="{{ old('tahun_perkara', date('Y')) }}" required min="1970" max="2100"
+                                class="arsip-form-input font-bold">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-on-surface mb-1">Tanggal Putusan</label>
-                            <input type="date" name="tanggal_putusan" value="{{ old('tanggal_putusan') }}"
-                                class="block w-full text-xs px-3 py-2.5 border border-outline-variant rounded-xl bg-surface-container text-on-surface">
+                            <label for="tanggal_putusan" class="arsip-form-label">Tanggal Putusan</label>
+                            <input id="tanggal_putusan" type="date" name="tanggal_putusan" value="{{ old('tanggal_putusan') }}"
+                                class="arsip-form-input">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-on-surface mb-1">Tanggal Akta Cerai</label>
-                            <input type="date" name="tanggal_akta_cerai" value="{{ old('tanggal_akta_cerai') }}"
-                                class="block w-full text-xs px-3 py-2.5 border border-outline-variant rounded-xl bg-surface-container text-on-surface">
+                            <label for="tanggal_akta_cerai" class="arsip-form-label">Tanggal Akta Cerai</label>
+                            <input id="tanggal_akta_cerai" type="date" name="tanggal_akta_cerai" value="{{ old('tanggal_akta_cerai') }}"
+                                class="arsip-form-input">
                         </div>
                     </div>
                 </div>
 
                 <!-- Section 2: Pihak Pemilik Akta (Suami & Istri) -->
-                <div class="pt-4 border-t border-surface-container">
-                    <h3 class="text-xs font-bold text-secondary uppercase tracking-wider mb-3 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-secondary"></span>
-                        2. Identitas Para Pihak (Suami &amp; Istri)
+                <div class="pt-5 border-t border-[#edf0ee]">
+                    <h3 class="arsip-form-section-title">
+                        <span class="w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+                        <span>2. Identitas Para Pihak (Suami &amp; Istri)</span>
                     </h3>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <!-- Suami -->
-                        <div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/30 space-y-3">
-                            <span class="text-xs font-bold text-on-surface">Identitas Suami (Tergugat / Pemohon)</span>
+                        <div class="arsip-form-party-card space-y-3.5">
+                            <div class="text-[13px] font-bold text-[#1f2d3d]">Identitas Suami (Tergugat / Pemohon)</div>
                             <div>
-                                <label class="block text-[11px] font-bold text-on-surface mb-1">Nama Lengkap Suami <span class="text-error">*</span></label>
-                                <input type="text" name="nama_suami" value="{{ old('nama_suami') }}" required placeholder="Nama suami..."
-                                    class="block w-full text-xs px-3 py-2 border border-outline-variant rounded-lg bg-surface-container-lowest">
+                                <label for="nama_suami" class="arsip-form-label">Nama Lengkap Suami <span class="text-[#dc2626]">*</span></label>
+                                <input id="nama_suami" type="text" name="nama_suami" value="{{ old('nama_suami') }}" required placeholder="Nama suami..."
+                                    class="arsip-form-input arsip-form-input--white">
                             </div>
                             <div>
-                                <label class="block text-[11px] font-semibold text-on-surface-variant mb-1">NIK Suami (16 Digit)</label>
-                                <input type="text" name="nik_suami" value="{{ old('nik_suami') }}" maxlength="16" inputmode="numeric" pattern="[0-9]{16}" title="NIK harus berisi tepat 16 digit angka" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 16)" placeholder="NIK suami..."
-                                    class="block w-full font-mono text-xs px-3 py-2 border border-outline-variant rounded-lg bg-surface-container-lowest">
+                                <label for="nik_suami" class="arsip-form-label">NIK Suami (16 Digit)</label>
+                                <input id="nik_suami" type="text" name="nik_suami" value="{{ old('nik_suami') }}" maxlength="16" inputmode="numeric" pattern="[0-9]{16}" title="NIK harus berisi tepat 16 digit angka" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 16)" placeholder="NIK suami..."
+                                    class="arsip-form-input arsip-form-input--white">
                             </div>
                         </div>
 
                         <!-- Istri -->
-                        <div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/30 space-y-3">
-                            <span class="text-xs font-bold text-on-surface">Identitas Istri (Penggugat / Termohon)</span>
+                        <div class="arsip-form-party-card space-y-3.5">
+                            <div class="text-[13px] font-bold text-[#1f2d3d]">Identitas Istri (Penggugat / Termohon)</div>
                             <div>
-                                <label class="block text-[11px] font-bold text-on-surface mb-1">Nama Lengkap Istri <span class="text-error">*</span></label>
-                                <input type="text" name="nama_istri" value="{{ old('nama_istri') }}" required placeholder="Nama istri..."
-                                    class="block w-full text-xs px-3 py-2 border border-outline-variant rounded-lg bg-surface-container-lowest">
+                                <label for="nama_istri" class="arsip-form-label">Nama Lengkap Istri <span class="text-[#dc2626]">*</span></label>
+                                <input id="nama_istri" type="text" name="nama_istri" value="{{ old('nama_istri') }}" required placeholder="Nama istri..."
+                                    class="arsip-form-input arsip-form-input--white">
                             </div>
                             <div>
-                                <label class="block text-[11px] font-semibold text-on-surface-variant mb-1">NIK Istri (16 Digit)</label>
-                                <input type="text" name="nik_istri" value="{{ old('nik_istri') }}" maxlength="16" inputmode="numeric" pattern="[0-9]{16}" title="NIK harus berisi tepat 16 digit angka" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 16)" placeholder="NIK istri..."
-                                    class="block w-full font-mono text-xs px-3 py-2 border border-outline-variant rounded-lg bg-surface-container-lowest">
+                                <label for="nik_istri" class="arsip-form-label">NIK Istri (16 Digit)</label>
+                                <input id="nik_istri" type="text" name="nik_istri" value="{{ old('nik_istri') }}" maxlength="16" inputmode="numeric" pattern="[0-9]{16}" title="NIK harus berisi tepat 16 digit angka" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 16)" placeholder="NIK istri..."
+                                    class="arsip-form-input arsip-form-input--white">
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Section 3: Posisi Fisik Lemari & Rak Boks -->
-                <div class="pt-4 border-t border-surface-container">
-                    <h3 class="text-xs font-bold text-secondary uppercase tracking-wider mb-3 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-secondary"></span>
-                        3. Penunjuk Lokasi Fisik Rak Boks &amp; Salinan PDF
+                <div class="pt-5 border-t border-[#edf0ee]">
+                    <h3 class="arsip-form-section-title">
+                        <span class="w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+                        <span>3. Penunjuk Lokasi Fisik Rak Boks &amp; Salinan PDF</span>
                     </h3>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
-                            <label class="block text-xs font-bold text-on-surface mb-1">Nama / Nomor Rak <span class="text-error">*</span></label>
-                            <input type="text" name="lokasi_rak" value="{{ old('lokasi_rak') }}" required placeholder="Contoh: Rak Boks A1"
-                                class="block w-full text-xs px-3 py-2.5 border border-outline-variant rounded-xl bg-primary-container font-bold text-on-surface">
+                            <label for="lokasi_rak" class="arsip-form-label">Nama / Nomor Rak <span class="text-[#dc2626]">*</span></label>
+                            <input id="lokasi_rak" type="text" name="lokasi_rak" value="{{ old('lokasi_rak') }}" required placeholder="Contoh: Rak Boks A1"
+                                class="arsip-form-input font-medium">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-on-surface mb-1">Tingkat / Baris Rak</label>
-                            <input type="text" name="lokasi_baris" value="{{ old('lokasi_baris') }}" placeholder="Contoh: Baris 2"
-                                class="block w-full text-xs px-3 py-2.5 border border-outline-variant rounded-xl bg-surface-container text-on-surface">
+                            <label for="lokasi_baris" class="arsip-form-label">Tingkat / Baris Rak</label>
+                            <input id="lokasi_baris" type="text" name="lokasi_baris" value="{{ old('lokasi_baris') }}" placeholder="Contoh: Baris 2"
+                                class="arsip-form-input">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-on-surface mb-1">Nomor Box / Ordner</label>
-                            <input type="text" name="lokasi_box" value="{{ old('lokasi_box') }}" placeholder="Contoh: Ordner 04"
-                                class="block w-full text-xs px-3 py-2.5 border border-outline-variant rounded-xl bg-surface-container text-on-surface">
+                            <label for="lokasi_box" class="arsip-form-label">Nomor Box / Ordner</label>
+                            <input id="lokasi_box" type="text" name="lokasi_box" value="{{ old('lokasi_box') }}" placeholder="Contoh: Ordner 04"
+                                class="arsip-form-input">
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                         <div>
-                            <label class="block text-xs font-semibold text-on-surface mb-1">Unggah Salinan PDF Akta Cerai (Opsional)</label>
-                            <input type="file" name="file_akta_pdf" accept="application/pdf"
-                                class="block w-full text-xs text-on-surface-variant file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-primary-container file:text-on-surface hover:file:bg-secondary hover:file:text-on-secondary border border-outline-variant rounded-xl p-1 bg-surface-container-lowest">
-                            <span class="text-[10px] text-on-surface-variant block mt-0.5">*Format PDF, maksimal 10MB untuk pratinjau digital di loket.</span>
+                            <label for="file_akta_pdf" class="arsip-form-label">Unggah Salinan PDF Akta Cerai (Opsional)</label>
+                            <input id="file_akta_pdf" type="file" name="file_akta_pdf" accept="application/pdf" class="arsip-form-file">
+                            <span class="text-[11px] text-[#738079] block mt-1.5">*Format PDF, maksimal 10MB untuk pratinjau digital di loket.</span>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-on-surface mb-1">Catatan Kondisi Berkas Fisik</label>
-                            <textarea name="catatan_fisik" rows="2" placeholder="Kondisi berkas fisik blanko akta..."
-                                class="block w-full text-xs px-3 py-2 border border-outline-variant rounded-xl bg-surface-container text-on-surface">{{ old('catatan_fisik') }}</textarea>
+                            <label for="catatan_fisik" class="arsip-form-label">Catatan Kondisi Berkas Fisik</label>
+                            <textarea id="catatan_fisik" name="catatan_fisik" rows="3" placeholder="Kondisi berkas fisik blanko akta..."
+                                class="arsip-form-textarea">{{ old('catatan_fisik') }}</textarea>
                         </div>
                     </div>
                 </div>
 
                 <!-- Form Actions -->
-                <div class="pt-6 border-t border-surface-container flex items-center justify-end gap-3">
-                    <a href="{{ route('arsip.index') }}" class="px-4 py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-bold rounded-xl transition">
+                <div class="pt-5 border-t border-[#edf0ee] flex items-center justify-end gap-3">
+                    <a href="{{ route('arsip.index') }}" class="arsip-form-btn-cancel">
                         Batal
                     </a>
-                    <button type="submit" class="px-6 py-2.5 bg-secondary hover:bg-secondary/90 text-on-secondary text-xs font-bold rounded-xl shadow-md transition flex items-center gap-2 cursor-pointer">
+                    <button type="submit" class="arsip-form-btn-submit">
                         <span class="material-symbols-outlined text-[18px]">save</span>
                         <span>Simpan Data Arsip</span>
                     </button>

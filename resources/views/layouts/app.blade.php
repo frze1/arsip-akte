@@ -32,8 +32,9 @@
             body { background: white !important; }
         }
     </style>
+    @stack('styles')
 </head>
-<body class="bg-surface font-sans text-on-surface antialiased min-h-screen flex flex-col">
+<body class="bg-surface font-sans text-on-surface antialiased min-h-screen flex flex-col {{ request()->routeIs('dashboard') ? 'dashboard-theme' : '' }} {{ request()->routeIs('arsip.index', 'arsip.create', 'arsip.edit', 'arsip.show', 'arsip.detail-berkas') ? 'arsip-theme' : '' }}">
 
     <!-- Top Navigation Header (Matching Stitch Design) -->
     <header class="fixed top-0 w-full z-50 bg-secondary shadow-[0_1px_8px_rgba(0,0,0,0.08)] no-print">
@@ -53,11 +54,11 @@
             </div>
 
             <!-- Navigation Links (Centered on Desktop) -->
-            <nav class="hidden xl:flex items-center gap-1.5 xl:absolute xl:left-1/2 xl:-translate-x-1/2" data-active-classes="bg-primary-container text-on-surface font-bold rounded-lg px-3.5 py-2 shadow-xs">
+            <nav class="hidden xl:flex items-center gap-1.5 xl:absolute xl:left-1/2 xl:-translate-x-1/2 {{ request()->routeIs('dashboard') ? 'dashboard-main-nav' : '' }} {{ request()->routeIs('arsip.index', 'arsip.create', 'arsip.edit', 'arsip.show', 'arsip.detail-berkas') ? 'arsip-main-nav' : '' }}" data-active-classes="bg-primary-container text-on-surface font-bold rounded-lg px-3.5 py-2 shadow-xs">
                 <a href="{{ route('dashboard') }}" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-colors {{ request()->routeIs('dashboard') ? 'bg-primary-container text-on-surface shadow-xs' : 'text-on-secondary hover:bg-secondary-container/20' }}">
                     Dashboard
                 </a>
-                <a href="{{ route('arsip.index') }}" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-colors {{ request()->routeIs('arsip.index') ? 'bg-primary-container text-on-surface shadow-xs' : 'text-on-secondary hover:bg-secondary-container/20' }}">
+                <a href="{{ route('arsip.index') }}" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-colors {{ request()->routeIs('arsip.index', 'arsip.create', 'arsip.edit', 'arsip.show', 'arsip.detail-berkas') ? 'bg-primary-container text-on-surface shadow-xs arsip-active-link' : 'text-on-secondary hover:bg-secondary-container/20' }}">
                     Data Arsip
                 </a>
             </nav>
@@ -153,12 +154,12 @@
     </footer>
 
     <!-- Mobile Bottom Navigation Bar (2 Menus) -->
-    <div class="xl:hidden bg-secondary border-t border-secondary-container/20 px-4 py-2 flex items-center justify-around text-[10px] font-bold text-on-secondary fixed bottom-0 left-0 right-0 z-40 no-print shadow-lg">
+    <div class="xl:hidden bg-secondary border-t border-secondary-container/20 px-4 py-2 flex items-center justify-around text-[10px] font-bold text-on-secondary fixed bottom-0 left-0 right-0 z-40 no-print shadow-lg {{ request()->routeIs('dashboard') ? 'dashboard-mobile-nav' : '' }} {{ request()->routeIs('arsip.index', 'arsip.create', 'arsip.edit', 'arsip.show', 'arsip.detail-berkas') ? 'arsip-mobile-nav' : '' }}">
         <a href="{{ route('dashboard') }}" class="flex flex-col items-center gap-0.5 {{ request()->routeIs('dashboard') ? 'text-secondary-fixed font-black' : 'opacity-80' }}">
             <span class="material-symbols-outlined text-[20px]">dashboard</span>
             <span>Dashboard</span>
         </a>
-        <a href="{{ route('arsip.index') }}" class="flex flex-col items-center gap-0.5 {{ request()->routeIs('arsip.index') ? 'text-secondary-fixed font-black' : 'opacity-80' }}">
+        <a href="{{ route('arsip.index') }}" class="flex flex-col items-center gap-0.5 {{ request()->routeIs('arsip.index', 'arsip.create', 'arsip.edit', 'arsip.show', 'arsip.detail-berkas') ? 'text-secondary-fixed font-black' : 'opacity-80' }}">
             <span class="material-symbols-outlined text-[20px]">inventory_2</span>
             <span>Data Arsip</span>
         </a>
